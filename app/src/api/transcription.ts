@@ -1,3 +1,6 @@
+import { File, UploadType } from 'expo-file-system';
+import { Platform } from 'react-native';
+
 /** Frontend adapter for backend-server POST /api/transcribe.
  * Configure EXPO_PUBLIC_API_BASE_URL to the reachable backend origin.
  */
@@ -21,27 +24,55 @@ export async function transcribeRecording(audioUri: string, language?: 'en' | 'r
   if (!base) throw new TranscriptionError('Transcription server is not configured.');
   if (!audioUri) throw new TranscriptionError('Record audio before transcribing.');
 
-  const form = new FormData();
-  form.append('audio', { uri: audioUri, name: 'recording.m4a', type: 'audio/mp4' } as unknown as Blob);
-  if (language) form.append('language', language);
+  const targetUrl = `${base}/api/transcribe`;
+  let status: number;
+  let bodyText: string;
 
-  let response: Response;
   try {
-    response = await fetch(`${base}/api/transcribe`, { method: 'POST', body: form });
-  } catch {
-    throw new TranscriptionError('Cannot reach the transcription server. Check your connection.');
+    console.log(`[transcribe] Uploading audio to ${targetUrl}, uri=${audioUri}, language=${language}`);
+    if (Platform.OS === 'web') {
+      const form = new FormData();
+      const blob = await fetch(audioUri).then((r) => r.blob());
+      form.append('audio', blob, 'recording.m4a');
+      if (language) form.append('language', language);
+      const res = await fetch(targetUrl, { method: 'POST', body: form });
+      status = res.status;
+      bodyText = await res.text();
+    } else {
+      const file = new File(audioUri);
+      const res = await file.upload(targetUrl, {
+        httpMethod: 'POST',
+        uploadType: UploadType.MULTIPART,
+        fieldName: 'audio',
+        mimeType: 'audio/mp4',
+        parameters: language ? { language } : undefined,
+      });
+      status = res.status;
+      bodyText = res.body;
+    }
+    console.log(`[transcribe] Response status: ${status}, body: ${bodyText.slice(0, 100)}`);
+  } catch (err: unknown) {
+    const detail = err instanceof Error ? err.message : String(err);
+    console.error(`[transcribe] Upload failed:`, detail);
+    throw new TranscriptionError(`Cannot reach the transcription server (${detail}). Check your connection.`);
   }
 
-  const payload: unknown = await response.json().catch(() => null);
-  if (!response.ok) {
-    const reason = response.status === 503
+  let payload: unknown = null;
+  try {
+    payload = JSON.parse(bodyText);
+  } catch {
+    payload = null;
+  }
+
+  if (status < 200 || status >= 300) {
+    const reason = status === 503
       ? 'Speech recognition is temporarily unavailable.'
-      : response.status === 422
+      : status === 422
         ? 'Could not understand this recording. Please try again.'
-        : response.status === 400
+        : status === 400
           ? 'This recording or language is not supported.'
           : 'Transcription failed. Please try again.';
-    throw new TranscriptionError(reason, response.status);
+    throw new TranscriptionError(reason, status);
   }
   if (!payload || typeof payload !== 'object') throw new TranscriptionError('Invalid transcription response.');
   const data = payload as Record<string, unknown>;
