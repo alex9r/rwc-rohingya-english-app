@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/api/client';
+import type { TranscriptionResult } from '@/api/transcription';
 import type { Direction, TranslateResult } from '@/api/types';
 import { ConfidenceBadge, LOW_CONFIDENCE } from '@/components/ConfidenceBadge';
 import { GradientScreen } from '@/components/GradientScreen';
@@ -35,13 +36,15 @@ export default function SpeakScreen() {
   const insets = useSafeAreaInsets();
   const [direction, setDirection] = useState<Direction>('rhg-en');
   const [result, setResult] = useState<TranslateResult | null>(null);
+  const [transcript, setTranscript] = useState<TranscriptionResult | null>(null);
   const [recordingUri, setRecordingUri] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const micLock = useRef(false);
+  const requestInFlight = useRef(false);
   const requestGeneration = useRef(0);
   const [recordingError, setRecordingError] = useState<string | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
-  const [retryJob, setRetryJob] = useState<(() => Promise<TranslateResult>) | null>(null);
+  const [retryJob, setRetryJob] = useState<((generation: number) => Promise<TranslateResult>) | null>(null);
   const { recording, toggle } = useRecorder();
   const play = usePlayAudio();
   const replay = useAudioPlayer(null);
@@ -57,13 +60,15 @@ export default function SpeakScreen() {
     });
   };
 
-  const run = async (job: () => Promise<TranslateResult>) => {
+  const run = async (job: (generation: number) => Promise<TranslateResult>) => {
+    if (requestInFlight.current) return;
+    requestInFlight.current = true;
     const generation = ++requestGeneration.current;
     setBusy(true);
     setRequestError(null);
     setRetryJob(() => job);
     try {
-      const r = await job();
+      const r = await job(generation);
       if (generation !== requestGeneration.current) return;
       setResult(r);
       if (r.status === 'translated' && r.translatedText && r.confidence >= LOW_CONFIDENCE) speakResult(r);
@@ -72,12 +77,13 @@ export default function SpeakScreen() {
       setResult(null);
       setRequestError(error instanceof Error ? error.message : 'Speech translation failed. Please try again.');
     } finally {
+      requestInFlight.current = false;
       if (generation === requestGeneration.current) setBusy(false);
     }
   };
 
   const onMic = async () => {
-    if (busy || micLock.current) return;
+    if (requestInFlight.current || micLock.current) return;
     micLock.current = true;
     try {
       const wasRecording = recording;
@@ -95,7 +101,13 @@ export default function SpeakScreen() {
       setResult(null);
       setRequestError(null);
       setRetryJob(null);
-      await run(() => api.translateSpeech(uri, direction));
+      setTranscript(null);
+      let recognized: TranscriptionResult | undefined;
+      await run(async (generation) => {
+        recognized ??= await api.transcribeSpeech(uri, direction);
+        if (generation === requestGeneration.current) setTranscript(recognized);
+        return api.translateTranscript(recognized, direction);
+      });
     } catch (error) {
       setRecordingError(error instanceof Error ? error.message : 'Recording failed. Please try again.');
     } finally {
@@ -104,6 +116,7 @@ export default function SpeakScreen() {
   };
 
   const onCamera = async () => {
+    if (requestInFlight.current || micLock.current || recording) return;
     setRecordingUri(null);
     setRecordingError(null);
     let perm = await ImagePicker.getCameraPermissionsAsync();
@@ -118,7 +131,9 @@ export default function SpeakScreen() {
       if (!perm.granted) return;
     }
     const shot = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'] });
-    if (shot.canceled) return;
+    if (shot.canceled || requestInFlight.current || micLock.current) return;
+    setTranscript(null);
+    setResult(null);
     await run(() => api.translateImage(shot.assets[0].uri, direction));
   };
 
@@ -144,10 +159,11 @@ export default function SpeakScreen() {
   };
 
   const swap = () => {
-    if (busy || recording || micLock.current) return;
+    if (requestInFlight.current || recording || micLock.current) return;
     ++requestGeneration.current;
     setDirection((d) => (d === 'rhg-en' ? 'en-rhg' : 'rhg-en'));
     setResult(null);
+    setTranscript(null);
     setRecordingUri(null);
     setRecordingError(null);
     setRequestError(null);
@@ -156,6 +172,7 @@ export default function SpeakScreen() {
 
   const [from, to] = LABELS[direction];
   const lowConfidence = !!result && result.status === 'translated' && result.confidence < LOW_CONFIDENCE;
+  const sourceText = transcript?.text ?? result?.sourceText;
   const needsRetry = !!result && (lowConfidence || result.status !== 'translated');
 
   return (
@@ -169,26 +186,30 @@ export default function SpeakScreen() {
         )}
         {recording ? (
           <View style={styles.idle}><Orb active /><Text style={styles.headline}>Listening… tap again to stop</Text></View>
-        ) : busy ? (
+        ) : busy && !sourceText ? (
           <ActivityIndicator size="large" color="#FFFFFF" />
-        ) : requestError ? (
+        ) : requestError && !sourceText ? (
           <LoadState error={requestError} onRetry={retryJob ? () => void run(retryJob) : undefined} />
-        ) : result ? (
+        ) : sourceText || result ? (
           <View style={styles.result}>
-            <View style={styles.textSection} accessible accessibilityLabel={`You said: ${result.sourceText.trim() || 'Speech not recognized'}`}>
+            <View style={styles.textSection} accessible accessibilityLabel={`You said: ${sourceText?.trim() || 'Speech not recognized'}`}>
               <Text style={styles.sectionLabel}>You said</Text>
-              <Text style={styles.source} selectable>{result.sourceText.trim() || 'Speech not recognized'}</Text>
+              <Text style={styles.source} selectable>{sourceText?.trim() || 'Speech not recognized'}</Text>
             </View>
-            <View style={styles.textSection} accessible accessibilityLabel={`Translation: ${result.translatedText?.trim() || 'Not available yet'}`}>
+            <View style={styles.textSection}>
               <Text style={styles.sectionLabel}>Translation</Text>
-              <Text style={styles.translated} selectable>
-                {result.translatedText?.trim() || (result.status === 'pending_translation'
-                  ? 'Translation is not ready yet. Try again later.'
-                  : 'Translation not available. Try speaking again.')}
-              </Text>
+              {busy ? (
+                <ActivityIndicator color="#FFFFFF" accessibilityLabel="Translating" />
+              ) : requestError ? (
+                <LoadState error={requestError} onRetry={retryJob ? () => void run(retryJob) : undefined} />
+              ) : (
+                <Text style={styles.translated} selectable>
+                  {result?.translatedText?.trim() || 'Translation is not ready yet. Try again later.'}
+                </Text>
+              )}
             </View>
-            {result.status === 'translated' && <ConfidenceBadge value={result.confidence} />}
-            {(result.status !== 'translated' || result.confidence < LOW_CONFIDENCE) && (
+            {result?.status === 'translated' && <ConfidenceBadge value={result.confidence} />}
+            {lowConfidence && (
               <View style={styles.notSure}>
                 <Ionicons name="alert-circle" size={22} color="#FFFFFF" />
                 <Text style={styles.notSureText}>Speech may be unclear. Tap the microphone to try again, or ask someone to help.</Text>
@@ -198,7 +219,7 @@ export default function SpeakScreen() {
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Try speaking again"
-                onPress={() => { setResult(null); setRequestError(null); }}
+                onPress={() => { setResult(null); setTranscript(null); setRequestError(null); }}
                 style={styles.retryButton}
               >
                 <Ionicons name="mic" size={26} color={colors.primary} />
@@ -210,8 +231,8 @@ export default function SpeakScreen() {
                 variant="glass"
                 name="volume-high"
                 label="Read aloud"
-                onPress={() => speakResult(result)}
-                disabled={!(result.direction === 'rhg-en' ? result.translatedText : result.sourceText)?.trim()}
+                onPress={() => { if (result) speakResult(result); }}
+                disabled={!result || !(result.direction === 'rhg-en' ? result.translatedText : result.sourceText)?.trim()}
               />
               <IconButton
                 variant="glass"
