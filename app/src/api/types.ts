@@ -26,6 +26,16 @@ export interface Word {
   needsReview?: boolean;
 }
 
+export interface QuickPhrase {
+  id: string;
+  categoryId: string;
+  english: string;
+  rohingyalish: string | null;
+  rohingya: string | null;
+  audioUrl: string | null;
+  verification: 'unverified' | 'verified';
+}
+
 export interface TranslateResult {
   sourceText: string;
   translatedText: string | null;
@@ -44,6 +54,14 @@ export interface ScenarioLine {
   phraseId: string | null;
   /** 0..1 from the phrase's reference_translation; null when there is no Rohingya. */
   confidence: number | null;
+}
+
+export interface SavedTranslation {
+  id: string;
+  sourceText: string;
+  translatedText: string;
+  direction: Direction;
+  savedAt: number;
 }
 
 export interface ScenarioTurn {

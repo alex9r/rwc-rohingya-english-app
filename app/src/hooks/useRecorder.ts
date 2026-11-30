@@ -4,7 +4,7 @@ import {
   setAudioModeAsync,
   useAudioRecorder,
 } from 'expo-audio';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { promptOpenSettings } from '@/utils/permissions';
 import { showAlert } from '@/utils/alert';
 
@@ -12,6 +12,7 @@ import { showAlert } from '@/utils/alert';
 export function useRecorder() {
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const [recording, setRecording] = useState(false);
+  const startedAtMs = useRef<number | null>(null);
 
   const start = useCallback(async () => {
     try {
@@ -23,30 +24,41 @@ export function useRecorder() {
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
       await recorder.prepareToRecordAsync();
       recorder.record();
+      startedAtMs.current = Date.now();
       setRecording(true);
     } catch {
+      startedAtMs.current = null;
       showAlert('Could not start recording', 'Please try again.');
     }
   }, [recorder]);
 
-  const stop = useCallback(async (): Promise<string | null> => {
+  const stop = useCallback(async (): Promise<{ uri: string; durationMillis: number } | null> => {
     try {
+      const elapsedMillis = startedAtMs.current === null ? 0 : Date.now() - startedAtMs.current;
       await recorder.stop();
+      const durationMillis = Math.max(0, recorder.getStatus().durationMillis, elapsedMillis);
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-      return recorder.uri;
+      const uri = recorder.uri;
+      return uri ? { uri, durationMillis } : null;
     } catch {
       showAlert('Could not save recording', 'Please try again.');
       return null;
     } finally {
+      startedAtMs.current = null;
       setRecording(false);
     }
   }, [recorder]);
 
-  const toggle = useCallback(async (): Promise<string | null> => {
+  const toggleWithDuration = useCallback(async () => {
     if (recording) return stop();
     await start();
     return null;
   }, [recording, start, stop]);
 
-  return { recording, toggle };
+  const toggle = useCallback(async (): Promise<string | null> => {
+    const result = await toggleWithDuration();
+    return result?.uri ?? null;
+  }, [toggleWithDuration]);
+
+  return { recording, toggle, toggleWithDuration };
 }

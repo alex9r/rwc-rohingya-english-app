@@ -2,9 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { memo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { IconButton } from './IconButton';
 import type { Word } from '@/api/types';
 import { colors, fonts, radius, shadow, spacing } from '@/theme';
-import { IconButton } from './IconButton';
 
 export interface WordItemProps {
   word: Word;
@@ -18,6 +18,13 @@ export interface WordItemProps {
 
 const rohingyaText = (w: Word) => w.rohingya ?? w.rohingyalish ?? 'Not translated yet';
 
+const wordColors = {
+  green: colors.primary,
+  muted: colors.textMuted,
+  sage: colors.primarySoft,
+  border: colors.border,
+} as const;
+
 function Thumb({ word, size }: { word: Word; size: number }) {
   return word.imageUrl ? (
     <Image
@@ -30,9 +37,39 @@ function Thumb({ word, size }: { word: Word; size: number }) {
       accessibilityLabel={word.english}
     />
   ) : (
-    <View style={[styles.thumb, { width: size, height: size, borderRadius: size / 2 }]}>
-      <Ionicons name="image-outline" size={size * 0.4} color={colors.primary} />
+    <View
+      style={[styles.thumb, { width: size, height: size, borderRadius: size / 2 }]}
+    >
+      <Ionicons name="image-outline" size={size * 0.4} color={wordColors.green} />
     </View>
+  );
+}
+
+function WordAction({
+  name,
+  label,
+  onPress,
+  selected = false,
+}: {
+  name: React.ComponentProps<typeof Ionicons>['name'];
+  label: string;
+  onPress: () => void;
+  selected?: boolean;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.action,
+        selected && styles.actionSelected,
+        pressed && { opacity: 0.8 },
+      ]}
+    >
+      <Ionicons name={name} size={22} color={selected ? colors.textOnPrimary : wordColors.green} />
+    </Pressable>
   );
 }
 
@@ -89,6 +126,8 @@ function WordCardBase({ word, saved, score, onToggleSave, onPlay, onOpen }: Word
   );
 }
 
+export const WordCard = memo(WordCardBase);
+
 function WordRowBase({ word, saved, score, onToggleSave, onPlay, onOpen }: WordItemProps) {
   return (
     <View style={styles.row}>
@@ -107,25 +146,22 @@ function WordRowBase({ word, saved, score, onToggleSave, onPlay, onOpen }: WordI
           </Text>
         </View>
       </Pressable>
-      <IconButton
+      <WordAction
         name="volume-high"
         label={`Play ${word.english}`}
         onPress={() => onPlay(word)}
-        size={22}
       />
-      <IconButton
+      <WordAction
         name={saved ? 'bookmark' : 'bookmark-outline'}
         label={saved ? `Unsave ${word.english}` : `Save ${word.english}`}
-        active={saved}
+        selected={saved}
         onPress={() => onToggleSave(word.id)}
-        size={22}
       />
     </View>
   );
 }
 
 // Memoized: with stable callbacks, toggling one word re-renders only that item.
-export const WordCard = memo(WordCardBase);
 export const WordRow = memo(WordRowBase);
 
 const styles = StyleSheet.create({
@@ -140,7 +176,6 @@ const styles = StyleSheet.create({
     ...shadow.card,
   },
   openArea: { alignItems: 'center', gap: spacing.xs, alignSelf: 'stretch' },
-  thumb: { backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },
   rohingya: {
     fontSize: fonts.size.lg,
     fontWeight: fonts.weight.bold,
@@ -162,17 +197,36 @@ const styles = StyleSheet.create({
   },
   pillDone: { backgroundColor: '#E3F6EC' },
   pillText: { fontSize: fonts.size.sm, fontWeight: fonts.weight.bold, color: colors.primary },
+
+  thumb: { backgroundColor: wordColors.sage, alignItems: 'center', justifyContent: 'center' },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
     paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xl,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.md,
+    borderBottomWidth: 0,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: wordColors.border,
+    shadowColor: colors.shadow,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    elevation: 1,
   },
   rowOpen: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   rowText: { flex: 1 },
-  rowRohingya: { fontSize: fonts.size.md, fontWeight: fonts.weight.bold, color: colors.text },
-  rowEnglish: { fontSize: fonts.size.sm, color: colors.textMuted },
+  rowRohingya: { fontSize: fonts.size.md, fontWeight: fonts.weight.bold, color: wordColors.green },
+  rowEnglish: { fontSize: fonts.size.sm, color: wordColors.muted },
+  action: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: wordColors.sage,
+  },
+  actionSelected: { backgroundColor: wordColors.green },
 });

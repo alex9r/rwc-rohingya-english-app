@@ -65,13 +65,19 @@ export async function transcribeRecording(audioUri: string, language?: 'en' | 'r
   }
 
   if (status < 200 || status >= 300) {
-    const reason = status === 503
-      ? 'Speech recognition is temporarily unavailable.'
-      : status === 422
-        ? 'Could not understand this recording. Please try again.'
-        : status === 400
-          ? 'This recording or language is not supported.'
-          : 'Transcription failed. Please try again.';
+    const outcome = payload && typeof payload === 'object' && 'status' in payload
+      ? payload.status : null;
+    const reason = outcome === 'no_speech'
+      ? 'No voice was detected. Please speak again in a quieter place.'
+      : outcome === 'too_short'
+        ? 'The recording was too short. Please record a little longer.'
+        : status === 503
+          ? 'Speech recognition is temporarily unavailable.'
+          : status === 422
+            ? 'Could not understand this recording. Please try again.'
+            : status === 400
+              ? 'This recording or language is not supported.'
+              : 'Transcription failed. Please try again.';
     throw new TranscriptionError(reason, status);
   }
   if (!payload || typeof payload !== 'object') throw new TranscriptionError('Invalid transcription response.');
