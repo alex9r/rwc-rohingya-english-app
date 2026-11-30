@@ -144,7 +144,7 @@ export default function SpeakScreen() {
       replay.replace({ uri: recordingUri });
       replay.play();
     } catch {
-      Alert.alert('Could not replay recording', 'Please try again.');
+      showAlert('Could not replay recording', 'Please try again.');
     }
   };
 
