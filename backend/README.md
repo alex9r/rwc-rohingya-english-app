@@ -124,3 +124,19 @@ source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
+
+### Speech and translation latency
+
+The transcription API defaults to beam size 1 for English and 5 for other
+languages. Set `RWC_WHISPER_BEAM_SIZE` to override those defaults. Whisper does
+not have a native Rohingya language code. The API accepts `rhg` and uses language
+auto-detection unless `RWC_WHISPER_RHG_LANGUAGE` names a validated proxy language.
+This does not guarantee Rohingya accuracy or Latin-script output.
+
+With a translation provider configured, the container serves the pending
+response before generating a review candidate. Background generation is
+best-effort and capped at four unique in-flight phrases per process. A repeat
+request can reschedule a phrase if the process stopped or was at capacity.
+On AWS Lambda, the provider path stays synchronous because Lambda may freeze
+the process after responding. Moving that path off the request requires a
+durable queue and worker.

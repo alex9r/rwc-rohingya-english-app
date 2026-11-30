@@ -100,7 +100,7 @@ def test_ml_request_metric_line(client, json_logs, monkeypatch):
 
 
 def test_ml_exception_is_counted(client, json_logs, monkeypatch):
-    def boom(audio, language):
+    def boom(audio, language, *, beam_size):
         raise ValueError("bad language")
 
     monkeypatch.setattr(ml_adapters, "_transcribe", boom)
