@@ -54,13 +54,12 @@ def test_bad_audio_returns_422_with_status(client, audio, status):
     assert body["text"] == "" and body["confidence"] == 0.0
 
 
-def test_rhg_is_rejected_with_400(client):
-    pytest.importorskip("faster_whisper")  # the language list comes from faster-whisper
+def test_rhg_audio_reaches_validation_with_auto_detection(client, monkeypatch):
+    monkeypatch.delenv("RWC_WHISPER_RHG_LANGUAGE", raising=False)
     r = client.post(
         "/api/transcribe",
         files={"audio": ("clip.wav", silent_wav(1.0), "audio/wav")},
         data={"language": "rhg"},
     )
-    assert r.status_code == 400
-
-    
+    assert r.status_code == 422
+    assert r.json()["status"] == "no_speech"

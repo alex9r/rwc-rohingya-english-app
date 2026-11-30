@@ -15,6 +15,8 @@ import threading
 import time
 from typing import Any, BinaryIO, Callable
 
+from fastapi import BackgroundTasks
+
 from app.observability import log_ml_request
 
 log = logging.getLogger(__name__)
@@ -35,6 +37,11 @@ _transcribe = (
 _warmup = _import("ml.speech", "warmup") if _transcribe else None
 # Youssef: ml/translation/translate.py
 _translate = _import("ml.translation", "translate")
+_generate_pending = _import("ml.translation.translate", "generate_pending")
+_normalize_translation = _import("ml.translation.translate", "norm")
+_review_lock = threading.Lock()
+_pending_reviews: set[tuple[str, str]] = set()
+_MAX_PENDING_REVIEWS = 4
 # Luna: ml/pronunciation/scorer.py. It transcribes with Whisper internally, so like
 # transcribe it is only "real" when faster-whisper is installed.
 _score = (
@@ -127,15 +134,50 @@ def transcribe_audio(audio: BinaryIO, language: str | None) -> dict[str, Any]:
             "error": None,
             "stub": True,
         }
-    return {**_transcribe(audio, language).to_dict(), "stub": False}
+    if language == "rhg":
+        language = os.getenv("RWC_WHISPER_RHG_LANGUAGE", "").strip().lower() or None
+    configured_beam = os.getenv("RWC_WHISPER_BEAM_SIZE", "1" if language == "en" else "5")
+    try:
+        beam_size = int(configured_beam)
+        if beam_size < 1:
+            raise ValueError
+    except ValueError:
+        log.warning("Invalid RWC_WHISPER_BEAM_SIZE; using the language default")
+        beam_size = 1 if language == "en" else 5
+    return {**_transcribe(audio, language, beam_size=beam_size).to_dict(), "stub": False}
+
+
+def defer_translation_review(tasks: BackgroundTasks, text: str, direction: str) -> None:
+    if _generate_pending is None or _normalize_translation is None:
+        return
+    key = (direction, _normalize_translation(text))
+    with _review_lock:
+        if key in _pending_reviews or len(_pending_reviews) >= _MAX_PENDING_REVIEWS:
+            return
+        _pending_reviews.add(key)
+
+    def generate() -> None:
+        try:
+            _generate_pending(text, direction)
+        except Exception:
+            log.exception("Translation review generation failed")
+        finally:
+            with _review_lock:
+                _pending_reviews.discard(key)
+
+    tasks.add_task(generate)
 
 
 @_measured("translate", lambda r: r["status"])
-def translate_text(text: str, direction: str) -> dict[str, Any]:
+def translate_text(
+    text: str,
+    direction: str,
+    defer_review: Callable[[str, str], None] | None = None,
+) -> dict[str, Any]:
     """direction is "en->roh" or "roh->en". Returns {translation, status, confidence}."""
     if _translate is None:
         return {"translation": None, "status": "uncertain", "confidence": 0.0, "stub": True}
-    return {**_translate(text, direction), "stub": False}
+    return {**_translate(text, direction, defer_review=defer_review), "stub": False}
 
 
 @_measured(

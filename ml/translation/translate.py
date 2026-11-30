@@ -9,10 +9,11 @@ import glob
 import json
 import os
 import re
+import threading
 import unicodedata
 from difflib import SequenceMatcher
 
-from .model_fallback import generate, ModelUnavailable
+from .model_fallback import PROVIDERS, generate, ModelUnavailable
 from .review_translations import get_pending, save_pending
 
 THRESHOLD = 0.85
@@ -85,12 +86,25 @@ def _load():
 
 
 PAIRS = _load()
+_NORMALIZED_PAIRS = [
+    ((norm(pair[0]), norm(pair[1])), pair) for pair in PAIRS
+]
+_EXACT_PAIRS = ({}, {})
+for normalized, pair in _NORMALIZED_PAIRS:
+    for src, key in enumerate(normalized):
+        _EXACT_PAIRS[src].setdefault(key, []).append(pair)
+
+_pending_write_lock = threading.Lock()
+
+
+def _configured_provider():
+    return os.getenv("TRANSLATION_PROVIDER", "").strip().lower()
 
 
 def _call_model(text, direction):
-    provider = os.getenv("TRANSLATION_PROVIDER", "").strip().lower()
+    provider = _configured_provider()
 
-    if provider not in ("gemini", "openai", "anthropic"):
+    if provider not in PROVIDERS:
         return None
 
     try:
@@ -100,7 +114,20 @@ def _call_model(text, direction):
         return None
 
 
-def translate(text, direction):
+def generate_pending(text, direction):
+    """Generate and store an unverified candidate for human review."""
+    model_result = _call_model(text, direction)
+    if model_result is not None:
+        translation, provider = model_result
+        try:
+            with _pending_write_lock:
+                save_pending(text, translation, direction, provider)
+        except (OSError, ValueError, json.JSONDecodeError) as e:
+            print(f"Could not save pending translation: {e}")
+    return model_result
+
+
+def translate(text, direction, *, defer_review=None):
     def out(
         t,
         s,
@@ -132,23 +159,22 @@ def translate(text, direction):
         src, dst = (0, 1) if direction == "en->roh" else (1, 0)
         q = norm(text)
 
-        best, best_score = None, 0.0
-        # Top-score dictionary hits (for ambiguity checks).
-        top_matches = []
+        top_matches = _EXACT_PAIRS[src].get(q)
+        best_score = 1.0
+        if top_matches is None:
+            top_matches, best_score = [], 0.0
+            for normalized, pair in _NORMALIZED_PAIRS:
+                matcher = SequenceMatcher(None, q, normalized[src])
+                if matcher.real_quick_ratio() < best_score or matcher.quick_ratio() < best_score:
+                    continue
+                score = matcher.ratio()
+                if score > best_score:
+                    top_matches, best_score = [pair], score
+                elif score == best_score and score > 0:
+                    top_matches.append(pair)
 
-        # 1. Search dictionary first.
-        for pair in PAIRS:
-            score = SequenceMatcher(
-                None, q, norm(pair[src])
-            ).ratio()
-
-            if score > best_score:
-                best, best_score = pair, score
-                top_matches = [pair]
-            elif score == best_score and score > 0:
-                top_matches.append(pair)
-
-        if best and best_score >= THRESHOLD:
+        if top_matches and best_score >= THRESHOLD:
+            best = top_matches[0]
             # Distinct translations among tied best matches.
             alternatives = []
             seen = set()
@@ -193,18 +219,15 @@ def translate(text, direction):
                 needs_review=True,
             )
 
-        # 3. Call LLM only for new unsupported phrases.
-        model_result = _call_model(text, direction)
+        # 3. The API can send the response before generating a review candidate.
+        if defer_review is not None:
+            if _configured_provider() in PROVIDERS:
+                defer_review(text, direction)
+            return out(None, "uncertain", best_score)
 
+        model_result = generate_pending(text, direction)
         if model_result is not None:
             translation, provider = model_result
-
-            # 4. Save generated translation for human review.
-            try:
-                save_pending(text, translation, direction, provider)
-            except (OSError, ValueError, json.JSONDecodeError) as e:
-                print(f"Could not save pending translation: {e}")
-
             return out(
                 translation,
                 "uncertain",
