@@ -191,6 +191,48 @@ Records use the same fields and consent rules as the backend's `recordings` tabl
 `speaker_id` must be pseudonymous. The queue folder holds real people's voices: keep it
 out of git.
 
+## Retry demo
+
+```bash
+python -m ml.speech.demo          # writes speech_demo/ (keep it out of git)
+```
+
+Six clips, one per thing the app can do after a recording: accept, confirm, ask to repeat
+(and stop asking on try 3), a repeat for a word that was heard right, silence, and a clip
+that's too short. It prints what the app does for each, writes the clips (MP3/WAV) and a
+results table for slides, and fills a demo review queue so `python -m ml.speech.review`
+can show review and deletion live. The clips are synthetic English (Luna's TTS
+placeholders and the macOS voice); `--accept-clip` swaps in your own recording.
+
+### On the backend's database
+
+`--db` puts the review queue in the backend's Postgres `recordings` table instead of a
+folder. That's the table the API uses, and the same rows Nidhi's
+`delete_speaker_recordings()` removes on a deletion request:
+
+```bash
+(cd backend && docker compose up -d db)                       # Postgres (Colima/Docker)
+python -m ml.speech.demo --db                                 # clips 2-4 become rows
+python -m ml.speech.review_db speech_demo/research_audio list
+python -m ml.speech.review_db speech_demo/research_audio verify <clip_id> "Speak" --reviewer R01
+python -m ml.speech.review_db speech_demo/research_audio delete-speaker DEMO01 --yes
+python -m ml.speech.review_db speech_demo/research_audio deletions
+```
+
+`review_db` (`ml/speech/review_db.py`) has the same commands as `review`. It saves rows
+through the backend's `register_recording()`, which checks consent a second time, and
+changes a row's status only from `unvalidated`, so a decision is final. It deletes with the
+backend's own deletion code: audio first, then rows, in one transaction, logged in
+`recording_deletions`. Locally, the audio goes to `speech_demo/research_audio/`, a folder
+standing in for the `rwc-research-audio` bucket. The table has no column for the
+reviewer's transcript, so that stays in the clip's JSON record next to the audio. If the
+vocabulary is seeded (`python -m app.seed`), the rows link to their dictionary entry
+(`word_id`).
+
+Postgres settings come from `POSTGRES_*` or else `backend/.env`. The database tests write
+real rows, so they only run when asked:
+`RWC_DB_TESTS=1 python -m pytest ml/speech/tests/test_review_db.py`.
+
 ## Calling it from a server
 
 What the backend needs to know about the function (the endpoint itself is the
