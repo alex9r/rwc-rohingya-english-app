@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { LoadState } from '@/components/LoadState';
 import {
   ActivityIndicator,
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -25,6 +24,7 @@ import { usePlayAudio } from '@/hooks/usePlayAudio';
 import { useRecorder } from '@/hooks/useRecorder';
 import { colors, fonts, radius, shadow, spacing, TAB_BAR_SPACE } from '@/theme';
 import { promptOpenSettings } from '@/utils/permissions';
+import { showAlert } from '@/utils/alert';
 
 const LABELS: Record<Direction, [string, string]> = {
   'rhg-en': ['Rohingya', 'English'],
@@ -98,9 +98,9 @@ export default function SpeakScreen() {
     if (!recordingUri) return;
     try {
       new File(recordingUri).copy(new File(Paths.document, `recording-${Date.now()}.m4a`));
-      Alert.alert('Saved', 'Recording saved on this device.');
+      showAlert('Saved', 'Recording saved on this device.');
     } catch {
-      Alert.alert('Could not save', 'Please try again.');
+      showAlert('Could not save', 'Please try again.');
     }
   };
 

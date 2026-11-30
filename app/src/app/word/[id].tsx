@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer } from 'expo-audio';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/api/client';
 import type { PronunciationResult, Word } from '@/api/types';
@@ -17,6 +17,7 @@ import { usePlayAudio } from '@/hooks/usePlayAudio';
 import { useRecorder } from '@/hooks/useRecorder';
 import { useAppState } from '@/state/AppState';
 import { colors, fonts, radius, shadow, spacing } from '@/theme';
+import { showAlert } from '@/utils/alert';
 
 /** Word detail + pronunciation practice: hear it, say it, get a score. */
 export default function WordPractice() {
@@ -64,7 +65,7 @@ export default function WordPractice() {
       setResult(r);
       if (r.status === 'scored' && r.score !== null) await recordWordPractice(word.id, r.score);
     } catch {
-      Alert.alert('Could not score that', 'Check your connection and try again.');
+      showAlert('Could not score that', 'Check your connection and try again.');
     } finally {
       setBusy(false);
     }
