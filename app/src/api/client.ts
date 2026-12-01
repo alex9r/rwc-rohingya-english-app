@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { transcribeRecording } from './transcription';
-import { translateText } from './translation';
+import { transcribeRecording, translateSpeechRecording } from './transcription';
 import { categories, mockOcrText, mockTranslations, scenarios, words } from './mockData';
 import type {
   Category,
@@ -102,15 +101,9 @@ export const api = {
     );
   },
 
-  /** Record -> transcribe -> translate; reject backend stub transcriptions. */
+  /** Single-hop speech translation with fallback: record -> translate-speech directly. */
   translateSpeech: async (audioUri: string, direction: Direction): Promise<TranslateResult> => {
-    const language = direction === 'rhg-en' ? 'rhg' : 'en';
-    const transcription = await transcribeRecording(audioUri, language);
-    const translation = await translateText(transcription.text, direction);
-    return {
-      ...translation,
-      confidence: Math.min(translation.confidence, transcription.confidence ?? 0),
-    };
+    return translateSpeechRecording(audioUri, direction);
   },
 
   /** Camera/photo translation (OCR mocked). */

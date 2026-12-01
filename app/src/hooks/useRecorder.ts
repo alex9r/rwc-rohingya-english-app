@@ -10,7 +10,8 @@ import { promptOpenSettings } from '@/utils/permissions';
 
 /** Tap-to-start / tap-to-stop recording. `toggle()` resolves with the file uri when it stops. */
 export function useRecorder() {
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  // LOW_QUALITY (64kbps mono) halves audio size and network transfer latency vs HIGH_QUALITY (128kbps stereo)
+  const recorder = useAudioRecorder(RecordingPresets.LOW_QUALITY);
   const [recording, setRecording] = useState(false);
 
   const start = useCallback(async () => {
