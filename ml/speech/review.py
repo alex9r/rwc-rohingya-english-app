@@ -261,17 +261,21 @@ class ReviewQueue:
 
     # ------------------------------------------------------------------ out
 
-    def export_manifest(self, path: str | os.PathLike) -> int:
+    def export_manifest(self, path: str | os.PathLike, only: Optional[Iterable[str]] = None) -> int:
         """Write reviewed clips as an ml.eval manifest (JSONL). Returns the row count.
 
         Audio paths are relative to the manifest, as ml.eval expects. Keep the manifest
-        out of git: it points at real speakers' recordings.
+        out of git: it points at real speakers' recordings. ``only`` limits it to these
+        clip ids (review_db passes the ones the database marks reviewed).
         """
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         base = path.parent.resolve()
+        keep = None if only is None else set(only)
         rows = []
         for r in self.items("reviewed"):
+            if keep is not None and r["clip_id"] not in keep:
+                continue
             audio = os.path.relpath((self.root / Path(r["storage_key"]).name).resolve(), base)
             row = {
                 "clip_id": r["clip_id"],
