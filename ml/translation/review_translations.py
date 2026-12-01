@@ -23,10 +23,11 @@ def get_pending(text, direction):
     from .translate import norm
 
     items = load(PENDING, [])
+    normalized_text = norm(text)
 
     for item in items:
         if (
-            norm(item["input"]) == norm(text)
+            norm(item["input"]) == normalized_text
             and item["direction"] == direction
             and item.get("verification_status") == "pending_review"
         ):
@@ -47,11 +48,12 @@ def save_pending(text, translation, direction, provider):
     from .translate import norm
 
     items = load(PENDING, [])
+    normalized_text = norm(text)
 
     # Prevent duplicate requests for the same phrase.
     for item in items:
         if (
-            norm(item["input"]) == norm(text)
+            norm(item["input"]) == normalized_text
             and item["direction"] == direction
             and item.get("verification_status") == "pending_review"
         ):

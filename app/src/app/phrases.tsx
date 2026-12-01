@@ -4,7 +4,7 @@ import { BackButton } from '@/components/BackButton';
 import { GradientScreen } from '@/components/GradientScreen';
 import { PhrasePractice } from '@/components/PhrasePractice';
 import { Sheet } from '@/components/Sheet';
-import { colors, fonts, spacing } from '@/theme';
+import { fonts, spacing } from '@/theme';
 
 export default function PhrasesScreen() {
   const insets = useSafeAreaInsets();
@@ -12,7 +12,7 @@ export default function PhrasesScreen() {
   return (
     <GradientScreen>
       <View style={[styles.header, { paddingTop: insets.top + spacing.lg }]}>
-        <BackButton fallback="/learn" />
+        <BackButton fallback="/scenario/category/healthcare" />
         <Text style={styles.title}>Phrase Practice</Text>
         <Text style={styles.subtitle}>Practice speaking everyday English phrases.</Text>
       </View>

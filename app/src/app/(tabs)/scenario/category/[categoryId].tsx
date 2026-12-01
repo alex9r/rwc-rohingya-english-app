@@ -17,11 +17,13 @@ export default function ScenarioCategory() {
   const router = useRouter();
   const { progress } = useAppState();
   const [category, setCategory] = useState<Category | null>(null);
+  const [phraseCount, setPhraseCount] = useState(0);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
 
   useEffect(() => {
     api.getCategories().then((all) => setCategory(all.find((c) => c.id === categoryId) ?? null));
     api.getScenarios(categoryId).then(setScenarios);
+    api.getQuickPhrases(categoryId).then((phrases) => setPhraseCount(phrases.length));
   }, [categoryId]);
 
   return (
@@ -65,6 +67,42 @@ export default function ScenarioCategory() {
               </Pressable>
             );
           }}
+          ListFooterComponent={
+            <View style={{ gap: spacing.md }}>
+              {phraseCount > 0 && (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => router.push({ pathname: '/quick-phrases', params: { categoryId } })}
+                  style={styles.row}
+                >
+                  <View style={styles.badge}>
+                    <Ionicons name="chatbox-outline" size={24} color={colors.primary} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.name}>Quick phrases</Text>
+                    <Text style={styles.meta}>{phraseCount} phrases</Text>
+                  </View>
+                </Pressable>
+              )}
+              {categoryId === 'healthcare' && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Open Phrase Practice"
+                onPress={() => router.push('/phrases')}
+                style={({ pressed }) => [styles.row, pressed && { opacity: 0.92 }]}
+              >
+                <View style={styles.badge}>
+                  <Ionicons name="chatbox-ellipses-outline" size={24} color={colors.primary} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.name}>Phrase Practice</Text>
+                  <Text style={styles.meta}>15 everyday English phrases · Speak and practice</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={22} color={colors.textMuted} />
+              </Pressable>
+              )}
+            </View>
+          }
         />
       </Sheet>
     </GradientScreen>

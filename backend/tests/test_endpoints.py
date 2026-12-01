@@ -197,3 +197,55 @@ def test_pronunciation_accepts_result_object_with_to_dict(client, monkeypatch):
     r = client.post("/api/pronunciation/score", files=audio_upload(), data={"target_text": "hi"})
     body = r.json()
     assert body["score"] == 70 and body["feedback_code"] == "good"
+
+
+@pytest.mark.parametrize(
+    "language, proxy, beam_override, expected",
+    [
+        ("en", "", None, ("en", 1)),
+        ("rhg", "", None, (None, 5)),
+        ("rhg", "bn", "2", ("bn", 2)),
+        ("en", "", "0", ("en", 1)),
+    ],
+)
+def test_transcription_api_decoding_config(
+    client, monkeypatch, language, proxy, beam_override, expected
+):
+    from types import SimpleNamespace
+
+    monkeypatch.setenv("RWC_WHISPER_RHG_LANGUAGE", proxy)
+    monkeypatch.delenv("RWC_WHISPER_BEAM_SIZE", raising=False)
+    if beam_override is not None:
+        monkeypatch.setenv("RWC_WHISPER_BEAM_SIZE", beam_override)
+
+    calls = []
+
+    def transcribe(audio, language, *, beam_size):
+        calls.append((language, beam_size))
+        return SimpleNamespace(to_dict=lambda: {"status": "ok", "text": "sample"})
+
+    monkeypatch.setattr(ml_adapters, "_transcribe", transcribe)
+    response = client.post("/api/transcribe", files=audio_upload(), data={"language": language})
+    assert response.status_code == 200
+    assert calls == [expected]
+
+
+def test_translation_review_generation_follows_response(client, monkeypatch):
+    from importlib import import_module
+
+    translator = import_module("ml.translation.translate")
+    monkeypatch.setenv("TRANSLATION_PROVIDER", "openai")
+    monkeypatch.delenv("AWS_LAMBDA_FUNCTION_NAME", raising=False)
+    calls = []
+    def unexpected_model_call(*args):
+        pytest.fail("inline provider call")
+
+    monkeypatch.setattr(translator, "_call_model", unexpected_model_call)
+    monkeypatch.setattr(ml_adapters, "_generate_pending", lambda *args: calls.append(args))
+
+    text = "zzzz qqqq xxxx wwww"
+    response = client.post("/api/translate", json={"text": text})
+
+    assert response.json()["status"] == "pending_translation"
+    assert response.json()["translated_text"] is None
+    assert calls == [(text, "en->roh")]

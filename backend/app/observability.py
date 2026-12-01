@@ -109,9 +109,10 @@ class RequestContextMiddleware:
         token = request_id_var.set(request_id)
         started = time.perf_counter()
         status = 500
+        response_finished = None
 
         async def send_with_id(message):
-            nonlocal status
+            nonlocal status, response_finished
             if message["type"] == "http.response.start":
                 status = message["status"]
                 message["headers"] = [
@@ -119,11 +120,14 @@ class RequestContextMiddleware:
                     (b"x-request-id", request_id.encode()),
                 ]
             await send(message)
+            if message["type"] == "http.response.body" and not message.get("more_body", False):
+                response_finished = time.perf_counter()
 
         try:
             await self.app(scope, receive, send_with_id)
         finally:
             route = scope.get("route")
+            finished = response_finished if response_finished is not None else time.perf_counter()
             access_log.info(
                 "request",
                 extra={
@@ -132,7 +136,7 @@ class RequestContextMiddleware:
                         "method": scope["method"],
                         "route": getattr(route, "path", None) or "unmatched",
                         "status": status,
-                        "duration_ms": round((time.perf_counter() - started) * 1000, 1),
+                        "duration_ms": round((finished - started) * 1000, 1),
                     }
                 },
             )

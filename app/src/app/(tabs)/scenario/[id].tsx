@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer } from 'expo-audio';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/api/client';
 import type { Scenario, ScenarioFeedback, ScenarioTurn } from '@/api/types';
@@ -17,6 +17,7 @@ import { usePlayAudio } from '@/hooks/usePlayAudio';
 import { useRecorder } from '@/hooks/useRecorder';
 import { useAppState } from '@/state/AppState';
 import { colors, fonts, radius, shadow, spacing, TAB_BAR_SPACE } from '@/theme';
+import { showAlert } from '@/utils/alert';
 
 type Item =
   | ScenarioTurn
@@ -53,7 +54,7 @@ export default function ScenarioChat() {
       replay.replace({ uri });
       replay.play();
     } catch {
-      Alert.alert('Could not replay recording', 'Please try again.');
+      showAlert('Could not replay recording', 'Please try again.');
     }
   }, [replay]);
 
@@ -89,7 +90,7 @@ export default function ScenarioChat() {
       ]);
       if (!next) await recordScenarioComplete(scenario.id);
     } catch {
-      Alert.alert('Could not get feedback', 'Please try again.');
+      showAlert('Could not get feedback', 'Please try again.');
     } finally {
       setBusy(false);
     }
@@ -195,8 +196,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     alignItems: 'flex-start',
   },
-  title: { fontSize: fonts.size.xl, fontWeight: fonts.weight.bold, color: '#FFFFFF' },
-  sub: { fontSize: fonts.size.lg, fontWeight: fonts.weight.bold, color: '#FFFFFF', opacity: 0.9 },
+  title: { fontSize: fonts.size.xl, fontWeight: fonts.weight.regular, color: colors.text },
+  sub: { fontSize: fonts.size.md, color: colors.textMuted },
   list: { padding: spacing.xl, gap: spacing.lg },
   bubble: {
     maxWidth: '85%',
@@ -209,7 +210,7 @@ const styles = StyleSheet.create({
   partner: { alignSelf: 'flex-start', backgroundColor: colors.primarySoft },
   user: { alignSelf: 'flex-end', backgroundColor: colors.primary },
   bubbleText: { flexShrink: 1, fontSize: fonts.size.md, color: colors.text },
-  userText: { color: '#FFFFFF' },
+  userText: { color: colors.textOnPrimary },
   feedback: {
     gap: spacing.sm,
     padding: spacing.xl,
@@ -241,7 +242,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  completeBtnText: { fontSize: fonts.size.md, fontWeight: fonts.weight.bold, color: '#FFFFFF' },
+  completeBtnText: {
+    fontSize: fonts.size.md,
+    fontWeight: fonts.weight.bold,
+    color: colors.textOnPrimary,
+  },
   micBar: {
     alignItems: 'center',
     paddingTop: spacing.lg,

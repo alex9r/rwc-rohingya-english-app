@@ -1,13 +1,17 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { categories, mockOcrText, mockTranslations, scenarios, words } from './mockData';
+import { transcribeRecording, translateSpeechRecording, type TranscriptionResult } from './transcription';
+import { translateText } from './translation';
+import { categories, mockOcrText, mockTranslations, quickPhrases, scenarios, words } from './mockData';
 import type {
   Category,
   Direction,
   PronunciationResult,
   ProgressSummary,
   ProgressUpdate,
+  QuickPhrase,
   Scenario,
   ScenarioFeedback,
+  SavedTranslation,
   TranslateResult,
   Word,
 } from './types';
@@ -109,8 +113,10 @@ const fromDetail = (x: ApiWordDetail): Word => ({
 const delay = <T>(value: T, ms = 300): Promise<T> =>
   new Promise((resolve) => setTimeout(() => resolve(value), ms));
 
+
 interface Db {
   saved: string[];
+  savedTranslations: SavedTranslation[];
   wordScores: Record<string, number>;
   latestScore: number | null;
   completedScenarios: string[];
@@ -119,6 +125,7 @@ interface Db {
 const DB_KEY = 'rwc.mock.db.v1';
 const emptyDb = (): Db => ({
   saved: [],
+  savedTranslations: [],
   wordScores: {},
   latestScore: null,
   completedScenarios: [],
@@ -126,10 +133,10 @@ const emptyDb = (): Db => ({
 
 let dbPromise: Promise<Db> | null = null;
 const loadDb = (): Promise<Db> =>
-  (dbPromise ??= AsyncStorage.getItem(DB_KEY)
-    .then((raw): Db => (raw ? { ...emptyDb(), ...JSON.parse(raw) } : emptyDb()))
-    .catch(emptyDb));
-const persist = (db: Db) => AsyncStorage.setItem(DB_KEY, JSON.stringify(db)).catch(() => {});
+  (dbPromise ??= AsyncStorage.getItem(DB_KEY).then((raw): Db =>
+    raw ? { ...emptyDb(), ...JSON.parse(raw) } : emptyDb(),
+  ));
+const persist = (db: Db) => AsyncStorage.setItem(DB_KEY, JSON.stringify(db));
 
 function summarize(db: Db): ProgressSummary {
   // Ignore ids saved by older mock data (e.g. removed words/scenarios).
@@ -161,11 +168,12 @@ export const api = {
   getCategories: async (): Promise<Category[]> => {
     const res = await getJson<{ categories: ApiCategory[] }>('/api/categories');
     if (res?.categories.length) {
-      return res.categories.map((c) => ({
+      const remoteCategories = res.categories.map((c) => ({
         id: c.id,
         name: c.name,
         description: c.description ?? '',
       }));
+      return [...remoteCategories, ...categories.filter((c) => c.id === 'greetings' && !remoteCategories.some((remote) => remote.id === c.id))];
     }
     return delay(categories, 100);
   },
@@ -175,19 +183,30 @@ export const api = {
     if (opts.categoryId) params.set('category', opts.categoryId);
     if (opts.query?.trim()) params.set('q', opts.query.trim());
     const res = await getJson<{ words: ApiWordSummary[] }>(`/api/words?${params}`);
-    if (res) return res.words.map(fromSummary);
     const q = opts.query?.trim().toLowerCase();
-    return delay(
-      words.filter(
+    const localMatches = words.filter(
         (x) =>
           (!opts.categoryId || x.categoryId === opts.categoryId) &&
           (!q ||
             x.english.toLowerCase().includes(q) ||
             (x.rohingyalish?.toLowerCase().includes(q) ?? false)),
-      ),
-      150,
-    );
+      );
+    if (res) {
+      const remoteWords = res.words.map(fromSummary);
+      const ids = new Set(remoteWords.map((word) => word.id));
+      const englishGreetings = new Set(remoteWords.filter((word) => word.categoryId === 'greetings')
+        .map((word) => word.english.toLowerCase()));
+      return [...remoteWords, ...localMatches.filter((word) => word.categoryId === 'greetings' &&
+        !ids.has(word.id) && !englishGreetings.has(word.english.toLowerCase()))];
+    }
+    return delay(localMatches, 150);
   },
+
+  getQuickPhrases: (categoryId?: string): Promise<QuickPhrase[]> =>
+    delay(
+      quickPhrases.filter((phrase) => !categoryId || phrase.categoryId === categoryId),
+      100,
+    ),
 
   getWord: async (id: string): Promise<Word | null> => {
     const res = await getJson<ApiWordDetail>(`/api/words/${encodeURIComponent(id)}`);
@@ -195,22 +214,31 @@ export const api = {
     return delay(words.find((x) => x.id === id) ?? null, 100);
   },
 
-  /** Voice search: pretend we transcribed a word and return the best match. */
-  searchWordByVoice: (_audioUri: string): Promise<Word[]> => delay([words[0]], 600),
+  /** Transcribe English speech and search the existing vocabulary. */
+  searchWordByVoice: async (audioUri: string): Promise<Word[]> => {
+    const transcript = await transcribeRecording(audioUri, 'en');
+    const query = transcript.text.trim().toLowerCase();
+    return words.filter((word) =>
+      word.english.toLowerCase().includes(query) ||
+      (word.rohingyalish?.toLowerCase().includes(query) ?? false),
+    );
+  },
 
-  /** Speech translation. `audioUri` is the user's recording. */
-  translateSpeech: (_audioUri: string, direction: Direction): Promise<TranslateResult> =>
-    delay(
-      {
-        sourceText: direction === 'rhg-en' ? '[mock] Rohingya speech' : 'I need a doctor.',
-        translatedText: mockTranslations[direction],
-        direction,
-        confidence: Math.random(),
-        status: 'translated',
-        audioUrl: null,
-      },
-      900,
-    ),
+  /** Single-hop speech translation with fallback: record -> translate-speech directly. */
+  translateSpeech: async (audioUri: string, direction: Direction): Promise<TranslateResult> => {
+    return translateSpeechRecording(audioUri, direction);
+  },
+
+  transcribeSpeech: (audioUri: string, direction: Direction): Promise<TranscriptionResult> =>
+    transcribeRecording(audioUri, direction === 'rhg-en' ? 'rhg' : 'en'),
+
+  translateTranscript: async (transcription: TranscriptionResult, direction: Direction): Promise<TranslateResult> => {
+    const translation = await translateText(transcription.text, direction);
+    return {
+      ...translation,
+      confidence: Math.min(translation.confidence, transcription.confidence ?? 0),
+    };
+  },
 
   /** Camera/photo translation (OCR mocked). */
   translateImage: (_imageUri: string, direction: Direction): Promise<TranslateResult> =>
@@ -219,7 +247,7 @@ export const api = {
         sourceText: mockOcrText,
         translatedText: mockTranslations['en-rhg'],
         direction,
-        confidence: 0.7,
+        confidence: Math.random(),
         status: 'translated',
         audioUrl: null,
       },
@@ -294,6 +322,29 @@ export const api = {
 
   /** Not in the backend draft yet: saved words. */
   getSavedWordIds: async (): Promise<string[]> => [...(await loadDb()).saved],
+
+  getSavedTranslations: async (): Promise<SavedTranslation[]> =>
+    [...(await loadDb()).savedTranslations].sort((a, b) => b.savedAt - a.savedAt),
+
+  saveTranslation: async (
+    translation: Omit<SavedTranslation, 'id' | 'savedAt'>,
+  ): Promise<SavedTranslation> => {
+    const db = await loadDb();
+    const item: SavedTranslation = {
+      ...translation,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      savedAt: Date.now(),
+    };
+    db.savedTranslations = [item, ...db.savedTranslations];
+    await persist(db);
+    return item;
+  },
+
+  removeSavedTranslation: async (id: string): Promise<void> => {
+    const db = await loadDb();
+    db.savedTranslations = db.savedTranslations.filter((item) => item.id !== id);
+    await persist(db);
+  },
 
   setWordSaved: async (wordId: string, saved: boolean): Promise<void> => {
     const db = await loadDb();

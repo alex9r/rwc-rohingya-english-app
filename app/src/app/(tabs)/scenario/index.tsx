@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/api/client';
-import type { Category, Scenario } from '@/api/types';
+import type { Category, QuickPhrase, Scenario } from '@/api/types';
 import { categoryIcon } from '@/components/categoryIcon';
 import { GradientScreen } from '@/components/GradientScreen';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -19,6 +19,7 @@ export default function ScenarioLanding() {
   const router = useRouter();
   const { progress } = useAppState();
   const [categories, setCategories] = useState<Category[]>([]);
+  const [phrases, setPhrases] = useState<QuickPhrase[]>([]);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -33,16 +34,16 @@ export default function ScenarioLanding() {
 
   useEffect(() => {
     let live = true;
-    Promise.all([api.getCategories(), api.getScenarios()])
-      .then(([cats, items]) => {
-        if (live) { setCategories(cats); setScenarios(items); setLoadError(null); }
+    Promise.all([api.getCategories(), api.getScenarios(), api.getQuickPhrases()])
+      .then(([cats, items, quickPhrases]) => {
+        if (live) { setCategories(cats); setScenarios(items); setPhrases(quickPhrases); setLoadError(null); }
       })
       .catch(() => { if (live) setLoadError('Could not load scenarios.'); })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
   }, [retryKey]);
 
-  const withScenarios = categories.filter((c) => scenarios.some((s) => s.categoryId === c.id));
+  const withScenarios = categories.filter((c) => scenarios.some((s) => s.categoryId === c.id) || phrases.some((p) => p.categoryId === c.id));
 
   return (
     <GradientScreen>
@@ -64,12 +65,13 @@ export default function ScenarioLanding() {
           ]}
           renderItem={({ item }) => {
             const total = scenarios.filter((s) => s.categoryId === item.id).length;
+            const phraseCount = phrases.filter((phrase) => phrase.categoryId === item.id).length;
             const done =
               progress?.categories.find((c) => c.categoryId === item.id)?.scenariosDone ?? 0;
             return (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${item.name}, ${done} of ${total} scenarios done`}
+                accessibilityLabel={`${item.name}, ${total} scenarios, ${phraseCount} quick phrases`}
                 onPress={() => router.push(`/scenario/category/${item.id}`)}
                 style={({ pressed }) => [styles.card, pressed && { opacity: 0.92 }]}
               >
@@ -78,9 +80,9 @@ export default function ScenarioLanding() {
                 </View>
                 <Text style={styles.name}>{item.name}</Text>
                 <Text style={styles.meta}>
-                  {total} {total === 1 ? 'scenario' : 'scenarios'}
+                  {total ? `${total} ${total === 1 ? 'scenario' : 'scenarios'}` : `${phraseCount} quick phrases`}
                 </Text>
-                <ProgressBar value={total ? done / total : 0} />
+                {total > 0 && <ProgressBar value={done / total} />}
               </Pressable>
             );
           }}

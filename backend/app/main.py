@@ -6,8 +6,9 @@ frontend can build against it. Nothing is persisted yet.
 
 import os
 from contextlib import asynccontextmanager
+from functools import partial
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -376,14 +377,19 @@ class TranslateRequest(BaseModel):
 
 
 @app.post("/api/translate", tags=["translate"])
-def translate(body: TranslateRequest):
+def translate(body: TranslateRequest, background_tasks: BackgroundTasks):
     direction = DIRECTIONS.get((body.source_language, body.target_language))
     if direction is None:
         raise HTTPException(
             status_code=400,
             detail="Supported pairs: en -> rhg and rhg -> en",
         )
-    result = ml_adapters.translate_text(body.text, direction)
+    # The Lambda runtime can freeze the process after the response.
+    defer_review = None
+    if not os.getenv("AWS_LAMBDA_FUNCTION_NAME"):
+        defer_review = partial(ml_adapters.defer_translation_review, background_tasks)
+
+    result = ml_adapters.translate_text(body.text, direction, defer_review)
     if result["status"] == "failed":
         raise HTTPException(status_code=422, detail="Could not translate empty or invalid text")
     translated = result["status"] == "ok"
