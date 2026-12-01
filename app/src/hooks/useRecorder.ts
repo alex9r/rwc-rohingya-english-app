@@ -5,8 +5,8 @@ import {
   useAudioRecorder,
 } from 'expo-audio';
 import { useCallback, useState } from 'react';
-import { Alert } from 'react-native';
 import { promptOpenSettings } from '@/utils/permissions';
+import { showAlert } from '@/utils/alert';
 
 /** Tap-to-start / tap-to-stop recording. `toggle()` resolves with the file uri when it stops. */
 export function useRecorder() {
@@ -25,7 +25,7 @@ export function useRecorder() {
       recorder.record();
       setRecording(true);
     } catch {
-      Alert.alert('Could not start recording', 'Please try again.');
+      showAlert('Could not start recording', 'Please try again.');
     }
   }, [recorder]);
 
@@ -35,7 +35,7 @@ export function useRecorder() {
       await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
       return recorder.uri;
     } catch {
-      Alert.alert('Could not save recording', 'Please try again.');
+      showAlert('Could not save recording', 'Please try again.');
       return null;
     } finally {
       setRecording(false);
