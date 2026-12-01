@@ -1,240 +1,454 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/api/client';
-import type { Word } from '@/api/types';
+import type { Category, Word } from '@/api/types';
 import { categoryIcon } from '@/components/categoryIcon';
 import { GradientScreen } from '@/components/GradientScreen';
-import { ProgressBar } from '@/components/ProgressBar';
-import { LoadState } from '@/components/LoadState';
 import { Sheet } from '@/components/Sheet';
-import { useAppState } from '@/state/AppState';
 import { colors, fonts, radius, shadow, spacing, TAB_BAR_SPACE } from '@/theme';
 
-export default function LearnScreen() {
-  const insets = useSafeAreaInsets();
-  const router = useRouter();
-  const { progress, saved } = useAppState();
-  const [next, setNext] = useState<Word | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [retryKey, setRetryKey] = useState(0);
-  // Retry is a user event, so resetting request state here is safe under
-  // react-hooks/set-state-in-effect and makes the loading indicator visible.
-  const retryLoad = () => {
-    setLoading(true);
-    setLoadError(null);
-    setRetryKey((n) => n + 1);
-  };
-  const practiced = progress?.wordsPracticed;
-  // Re-fetch the suggestion whenever practice progress changes.
-  useEffect(() => {
-    let live = true;
-    api.getNextWord()
-      .then((word) => { if (live) { setNext(word); setLoadError(null); } })
-      .catch(() => { if (live) setLoadError('Could not load your next word.'); })
-      .finally(() => { if (live) setLoading(false); });
-    return () => { live = false; };
-  }, [practiced, retryKey]);
+function QuestionPicture({ word }: { word: Word }) {
+  const [imageFailed, setImageFailed] = useState(false);
 
-  const total = progress?.wordsTotal ?? 0;
-  const pct = total ? (progress?.wordsPracticed ?? 0) / total : 0;
+  if (word.imageUrl && !imageFailed) {
+    return (
+      <View style={styles.questionImageFrame}>
+        <Image
+          accessibilityLabel={`${word.english} illustration`}
+          contentFit="contain"
+          onError={() => setImageFailed(true)}
+          source={{ uri: word.imageUrl }}
+          style={styles.questionImage}
+        />
+      </View>
+    );
+  }
+
+  return (
+    <View accessibilityLabel="Picture coming soon" style={styles.imagePlaceholder}>
+      <Ionicons name="image-outline" size={30} color={colors.primary} />
+      <Text style={styles.placeholderText}>Picture coming soon</Text>
+    </View>
+  );
+}
+
+export default function LearnScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [words, setWords] = useState<Word[]>([]);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [selectedWordId, setSelectedWordId] = useState<string | null>(null);
+  const [completed, setCompleted] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    Promise.all([api.getCategories(), api.getWords()])
+      .then(([loadedCategories, loadedWords]) => {
+        setCategories(loadedCategories);
+        setWords(loadedWords);
+      })
+      .catch(() => setLoadError(true));
+  }, []);
+
+  const activeCategory = categories.find((category) => category.id === selectedCategoryId) ?? null;
+  const categoryWords = words.filter((word) => word.categoryId === selectedCategoryId);
+  const question = categoryWords[questionIndex] ?? null;
+  const otherWords = question ? words.filter((word) => word.id !== question.id) : [];
+  const distractors = Array.from(
+    { length: Math.min(3, otherWords.length) },
+    (_, index) => otherWords[(questionIndex * 3 + index) % otherWords.length],
+  );
+  const answerChoices = question ? [...distractors, question] : [];
+  const rotation = answerChoices.length ? questionIndex % answerChoices.length : 0;
+  const choices = [...answerChoices.slice(rotation), ...answerChoices.slice(0, rotation)];
+  const withWords = categories.filter((category) =>
+    words.some((word) => word.categoryId === category.id),
+  );
+  const isAnswered = selectedWordId !== null;
+
+  const startCategory = (categoryId: string) => {
+    setSelectedCategoryId(categoryId);
+    setQuestionIndex(0);
+    setSelectedWordId(null);
+    setCompleted(false);
+  };
+
+  const returnToCategories = () => {
+    setSelectedCategoryId(null);
+    setQuestionIndex(0);
+    setSelectedWordId(null);
+    setCompleted(false);
+  };
+
+  const advance = () => {
+    if (questionIndex + 1 >= categoryWords.length) {
+      setCompleted(true);
+      return;
+    }
+    setQuestionIndex((index) => index + 1);
+    setSelectedWordId(null);
+  };
 
   return (
     <GradientScreen>
-      <View style={[styles.header, { paddingTop: insets.top + spacing.lg }]}>
-        <Text style={styles.title}>Learn</Text>
-        <Text style={styles.bigPct}>{Math.round(pct * 100)}%</Text>
-        <Text style={styles.sub}>
-          {progress?.wordsPracticed ?? 0} of {total} words practiced
+      <View
+        style={[
+          styles.header,
+          activeCategory && styles.quizHeader,
+          { paddingTop: insets.top + spacing.lg },
+        ]}
+      >
+        {activeCategory ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Back to learning categories"
+            onPress={returnToCategories}
+            style={styles.back}
+          >
+            <Ionicons name="chevron-back" size={22} color={colors.text} />
+            <Text style={styles.backText}>Categories</Text>
+          </Pressable>
+        ) : null}
+        <Text style={[styles.title, activeCategory && styles.quizTitle]}>
+          {activeCategory?.name ?? 'Learn'}
         </Text>
-        <ProgressBar value={pct} onGradient />
+        <Text style={styles.sub}>
+          {activeCategory
+            ? completed
+              ? 'You finished this category.'
+              : `Question ${questionIndex + 1} of ${categoryWords.length}`
+            : 'Choose a category to practice words.'}
+        </Text>
+        {!activeCategory && (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/practice-progress')} style={styles.back}>
+            <Ionicons name="stats-chart" size={20} color={colors.text} />
+            <Text style={styles.backText}>Practice progress</Text>
+          </Pressable>
+        )}
       </View>
 
       <Sheet>
-        <ScrollView
-          contentContainerStyle={[
-            styles.content,
-            { paddingBottom: insets.bottom + TAB_BAR_SPACE + spacing.xl },
-          ]}
-        >
-          {loading || loadError ? (
-            <LoadState loading={loading} error={loadError} onRetry={retryLoad} message="Loading next word…" />
-          ) : next ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`Practice next word: ${next.english}`}
-              onPress={() => router.push(`/word/${next.id}`)}
-              style={({ pressed }) => [styles.next, pressed && { opacity: 0.92 }]}
-            >
-              <View style={{ flex: 1, gap: spacing.xs }}>
-                <Text style={styles.nextLabel}>Up next</Text>
-                <Text style={styles.nextWord}>{next.english}</Text>
-              </View>
-              <Ionicons name="mic-circle" size={48} color="#FFFFFF" />
-            </Pressable>
-          ) : (
-            progress && (
-              <View style={styles.done}>
-                <Ionicons name="trophy" size={28} color={colors.confidenceMid} />
-                <Text style={styles.doneText}>You practiced every word. Great work!</Text>
-              </View>
-            )
-          )}
-
-          <View style={styles.tiles}>
-            <Tile
-              icon="bookmark"
-              value={saved.size}
-              label="Saved words"
-              onPress={() => router.navigate({ pathname: '/words', params: { category: 'saved' } })}
-            />
-            <Tile
-              icon="chatbubbles"
-              value={`${progress?.scenariosCompleted ?? 0}/${progress?.scenariosTotal ?? 0}`}
-              label="Scenarios done"
-              onPress={() => router.navigate('/scenario')}
-            />
-            <Tile icon="ribbon" value={progress?.latestScore ?? '–'} label="Latest score" />
+        {loadError ? (
+          <View style={styles.messageWrap}>
+            <Text style={styles.empty}>
+              We couldn’t load the learning activities. Please try again.
+            </Text>
           </View>
-
-          <Text style={styles.section}>By topic</Text>
-          {progress?.categories.map((c) => {
-            const done = c.wordsPracticed + c.scenariosDone;
-            const all = c.wordsTotal + c.scenariosTotal;
-            return (
+        ) : activeCategory ? (
+          completed ? (
+            <View style={styles.completion}>
+              <View style={styles.completionIcon}>
+                <Ionicons name="trophy" size={40} color={colors.primary} />
+              </View>
+              <Text style={styles.completionTitle}>Great work!</Text>
+              <Text style={styles.completionText}>
+                You practiced all {categoryWords.length}{' '}
+                {categoryWords.length === 1 ? 'word' : 'words'} in {activeCategory.name}.
+              </Text>
               <Pressable
-                key={c.categoryId}
                 accessibilityRole="button"
-                accessibilityLabel={`${c.name}: ${done} of ${all} done`}
-                onPress={() =>
-                  router.navigate({ pathname: '/words', params: { category: c.categoryId } })
-                }
-                style={styles.topic}
+                onPress={() => startCategory(activeCategory.id)}
+                style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
               >
-                <View style={styles.topicIcon}>
-                  <Ionicons name={categoryIcon(c.categoryId)} size={24} color={colors.primary} />
-                </View>
-                <View style={styles.topicBody}>
-                  <Text style={styles.topicName}>{c.name}</Text>
-                  <ProgressBar value={all ? done / all : 0} />
-                  <Text style={styles.topicMeta}>
-                    {c.wordsPracticed}/{c.wordsTotal} words
-                    {c.scenariosTotal
-                      ? `  ·  ${c.scenariosDone}/${c.scenariosTotal} scenarios`
-                      : ''}
-                  </Text>
-                </View>
+                <Text style={styles.primaryButtonText}>Practice again</Text>
               </Pressable>
-            );
-          })}
-        </ScrollView>
+              <Pressable
+                accessibilityRole="button"
+                onPress={returnToCategories}
+                style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
+              >
+                <Text style={styles.secondaryButtonText}>Choose another category</Text>
+              </Pressable>
+            </View>
+          ) : question ? (
+            <ScrollView
+              contentContainerStyle={[
+                styles.quizContent,
+                { paddingBottom: insets.bottom + TAB_BAR_SPACE + spacing.xl },
+              ]}
+            >
+              <QuestionPicture key={question.id} word={question} />
+
+              <Text style={styles.answerRohingya}>
+                {question.rohingya ?? question.rohingyalish ?? 'Rohingya translation pending'}
+              </Text>
+
+              <Text style={styles.prompt}>Choose the matching word</Text>
+              <Text
+                accessibilityLabel={
+                  question.verification === 'verified'
+                    ? 'Translation verified'
+                    : 'Translation not verified'
+                }
+                style={[
+                  styles.verificationBadge,
+                  question.verification === 'verified'
+                    ? styles.verifiedBadge
+                    : styles.unverifiedBadge,
+                ]}
+              >
+                {question.verification === 'verified' ? 'Verified' : 'Not verified'}
+              </Text>
+              <View style={styles.options}>
+                {choices.map((choice, index) => {
+                  const isCorrect = choice.id === question.id;
+                  const isSelected = selectedWordId === choice.id;
+                  const showCorrect = isAnswered && isCorrect;
+                  const showIncorrect = isSelected && !isCorrect;
+                  return (
+                    <Pressable
+                      key={choice.id}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Option ${index + 1}: ${choice.english}`}
+                      accessibilityState={{ disabled: isAnswered, selected: isSelected }}
+                      disabled={isAnswered}
+                      onPress={() => setSelectedWordId(choice.id)}
+                      style={({ pressed }) => [
+                        styles.option,
+                        showCorrect && styles.correctOption,
+                        showIncorrect && styles.incorrectOption,
+                        pressed && !isAnswered && styles.pressed,
+                      ]}
+                    >
+                      <Text style={styles.optionLetter}>{String.fromCharCode(65 + index)}</Text>
+                      <Text style={styles.optionText}>{choice.english}</Text>
+                      {showCorrect ? (
+                        <Ionicons name="checkmark-circle" size={22} color={colors.confidenceHigh} />
+                      ) : showIncorrect ? (
+                        <Ionicons name="close-circle" size={22} color={colors.danger} />
+                      ) : null}
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              {isAnswered ? (
+                <View style={styles.answerArea}>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={advance}
+                    style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
+                  >
+                    <Text style={styles.primaryButtonText}>
+                      {questionIndex + 1 === categoryWords.length
+                        ? 'Finish practice'
+                        : 'Next question'}
+                    </Text>
+                    <Ionicons name="arrow-forward" size={20} color={colors.textOnPrimary} />
+                  </Pressable>
+                </View>
+              ) : null}
+            </ScrollView>
+          ) : (
+            <View style={styles.messageWrap}>
+              <Text style={styles.empty}>No words are available in this category yet.</Text>
+            </View>
+          )
+        ) : (
+          <FlatList
+            data={withWords}
+            numColumns={2}
+            keyExtractor={(category) => category.id}
+            contentContainerStyle={[
+              styles.grid,
+              { paddingBottom: insets.bottom + TAB_BAR_SPACE + spacing.xl },
+            ]}
+            ListEmptyComponent={
+              <Text style={styles.empty}>
+                {categories.length
+                  ? 'No learning categories are available yet.'
+                  : 'Loading categories…'}
+              </Text>
+            }
+            renderItem={({ item }) => {
+              const total = words.filter((word) => word.categoryId === item.id).length;
+              return (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${item.name}, ${total} words`}
+                  onPress={() => startCategory(item.id)}
+                  style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+                >
+                  <View style={styles.categoryIcon}>
+                    <Ionicons name={categoryIcon(item.id)} size={32} color={colors.primary} />
+                  </View>
+                  <Text style={styles.categoryName}>{item.name}</Text>
+                  <Text style={styles.categoryMeta}>
+                    {total} {total === 1 ? 'word' : 'words'}
+                  </Text>
+                </Pressable>
+              );
+            }}
+          />
+        )}
       </Sheet>
     </GradientScreen>
   );
 }
 
-function Tile({
-  icon,
-  value,
-  label,
-  onPress,
-}: {
-  icon: React.ComponentProps<typeof Ionicons>['name'];
-  value: string | number;
-  label: string;
-  onPress?: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole={onPress ? 'button' : 'text'}
-      accessibilityLabel={`${label}: ${value}`}
-      onPress={onPress}
-      disabled={!onPress}
-      style={styles.tile}
-    >
-      <Ionicons name={icon} size={22} color={colors.primary} />
-      <Text style={styles.tileValue}>{value}</Text>
-      <Text style={styles.tileLabel}>{label}</Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   header: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xl, gap: spacing.sm },
-  title: { fontSize: fonts.size.xl, fontWeight: fonts.weight.bold, color: '#FFFFFF' },
-  bigPct: {
-    fontSize: fonts.size.xl,
-    fontWeight: fonts.weight.bold,
-    color: '#FFFFFF',
-    marginTop: spacing.sm,
-  },
-  sub: {
-    fontSize: fonts.size.lg,
-    fontWeight: fonts.weight.bold,
-    color: '#FFFFFF',
-    opacity: 0.9,
-    marginBottom: spacing.xs,
-  },
-  content: { padding: spacing.xl, gap: spacing.lg },
-  next: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: spacing.xl,
-    borderRadius: radius.lg,
-    backgroundColor: colors.primary,
-    ...shadow.glow,
-  },
-  nextLabel: { fontSize: fonts.size.sm, color: '#FFFFFF', opacity: 0.85 },
-  nextWord: { fontSize: fonts.size.lg, fontWeight: fonts.weight.bold, color: '#FFFFFF' },
-  done: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.lg,
-    borderRadius: radius.md,
-    backgroundColor: colors.primarySoft,
-  },
-  doneText: { flex: 1, fontSize: fonts.size.md, fontWeight: fonts.weight.bold, color: colors.text },
-  tiles: { flexDirection: 'row', gap: spacing.md },
-  tile: {
+  quizHeader: { paddingBottom: spacing.sm, gap: spacing.xs },
+  title: { fontSize: fonts.size.xl, fontWeight: fonts.weight.regular, color: colors.text },
+  quizTitle: { fontSize: fonts.size.lg },
+  sub: { fontSize: fonts.size.md, color: colors.textMuted },
+  back: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 44 },
+  backText: { fontSize: fonts.size.sm, color: colors.text },
+  grid: { padding: spacing.md, paddingTop: spacing.xl },
+  card: {
     flex: 1,
-    alignItems: 'center',
-    gap: spacing.xs,
-    padding: spacing.md,
-    borderRadius: radius.md,
-    backgroundColor: colors.primarySoft,
-  },
-  tileValue: { fontSize: fonts.size.lg, fontWeight: fonts.weight.bold, color: colors.text },
-  tileLabel: { fontSize: fonts.size.sm, color: colors.textMuted, textAlign: 'center' },
-  section: {
-    fontSize: fonts.size.lg,
-    fontWeight: fonts.weight.bold,
-    color: colors.text,
-    marginTop: spacing.sm,
-  },
-  topic: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.lg,
+    margin: spacing.sm,
     padding: spacing.lg,
-    borderRadius: radius.md,
+    gap: spacing.sm,
+    alignItems: 'center',
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderRadius: radius.md,
+    ...shadow.card,
   },
-  topicIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+  categoryIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     backgroundColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  topicBody: { flex: 1, gap: spacing.sm },
-  topicName: { fontSize: fonts.size.md, fontWeight: fonts.weight.bold, color: colors.text },
-  topicMeta: { fontSize: fonts.size.sm, color: colors.textMuted },
-
+  categoryName: {
+    fontSize: fonts.size.md,
+    fontWeight: fonts.weight.bold,
+    color: colors.text,
+    textAlign: 'center',
+  },
+  categoryMeta: { fontSize: fonts.size.sm, color: colors.textMuted },
+  quizContent: { padding: spacing.md, gap: spacing.xs },
+  imagePlaceholder: {
+    height: 240,
+    width: '100%',
+    borderRadius: radius.md,
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: colors.border,
+    backgroundColor: colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+  },
+  questionImageFrame: {
+    height: 240,
+    width: '100%',
+    borderRadius: radius.md,
+    backgroundColor: colors.surface,
+    overflow: 'hidden',
+  },
+  questionImage: { width: '100%', height: '100%' },
+  placeholderText: { fontSize: fonts.size.sm, color: colors.textMuted },
+  answerRohingya: {
+    fontSize: fonts.size.md,
+    fontWeight: fonts.weight.bold,
+    color: colors.primary,
+    textAlign: 'center',
+  },
+  prompt: {
+    fontSize: fonts.size.md,
+    fontWeight: fonts.weight.bold,
+    color: colors.text,
+    textAlign: 'center',
+  },
+  verificationBadge: {
+    alignSelf: 'center',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    borderRadius: radius.pill,
+    fontSize: fonts.size.sm,
+    fontWeight: fonts.weight.bold,
+  },
+  verifiedBadge: { color: colors.confidenceHigh, backgroundColor: colors.primarySoft },
+  unverifiedBadge: { color: colors.text, backgroundColor: colors.directionOrangeSoft },
+  options: { gap: spacing.xs },
+  option: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  optionLetter: {
+    width: 28,
+    height: 28,
+    lineHeight: 28,
+    borderRadius: 14,
+    overflow: 'hidden',
+    backgroundColor: colors.primarySoft,
+    color: colors.primary,
+    fontSize: fonts.size.sm,
+    fontWeight: fonts.weight.bold,
+    textAlign: 'center',
+  },
+  optionText: {
+    flex: 1,
+    color: colors.text,
+    fontSize: fonts.size.md,
+    fontWeight: fonts.weight.bold,
+  },
+  correctOption: { borderColor: colors.confidenceHigh, backgroundColor: '#EFF9F4' },
+  incorrectOption: { borderColor: colors.danger, backgroundColor: colors.recordingSoft },
+  pressed: { opacity: 0.88 },
+  answerArea: { gap: spacing.md },
+  primaryButton: {
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.md,
+    backgroundColor: colors.primary,
+    ...shadow.card,
+  },
+  primaryButtonText: {
+    color: colors.textOnPrimary,
+    fontSize: fonts.size.md,
+    fontWeight: fonts.weight.bold,
+  },
+  secondaryButton: { minHeight: 52, alignItems: 'center', justifyContent: 'center' },
+  secondaryButtonText: {
+    color: colors.primary,
+    fontSize: fonts.size.md,
+    fontWeight: fonts.weight.bold,
+  },
+  completion: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.xl,
+    gap: spacing.lg,
+  },
+  completionIcon: {
+    width: 80,
+    height: 80,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 40,
+    backgroundColor: colors.primarySoft,
+  },
+  completionTitle: { fontSize: fonts.size.xl, fontWeight: fonts.weight.bold, color: colors.text },
+  completionText: {
+    fontSize: fonts.size.md,
+    color: colors.textMuted,
+    textAlign: 'center',
+    lineHeight: 24,
+  },
+  messageWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
+  empty: { color: colors.textMuted, fontSize: fonts.size.md, textAlign: 'center' },
 });

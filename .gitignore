@@ -1,2 +1,9 @@
-﻿__pycache__/
+__pycache__/
+*cache/
+.pytest_cache/
+.venv/
+.env
 failures.csv
+ml/pronunciation/smoke_clips/
+ml/pronunciation/smoke_clips_cv/
+speech_review/

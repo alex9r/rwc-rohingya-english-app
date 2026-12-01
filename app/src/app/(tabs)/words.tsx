@@ -150,7 +150,10 @@ export default function WordsScreen() {
   return (
     <GradientScreen>
       <View style={[styles.header, { paddingTop: insets.top + spacing.lg }]}>
-        <Text style={styles.title}>Words</Text>
+        <View style={styles.searchRow}>
+          <Text style={[styles.title, { flex: 1 }]}>Words</Text>
+          <IconButton name="bookmark-outline" label="Saved translations" onPress={() => router.push('/saved-translations')} />
+        </View>
         <View style={styles.searchRow}>
           <View style={styles.search}>
             <Ionicons name="search" size={20} color={colors.textMuted} />

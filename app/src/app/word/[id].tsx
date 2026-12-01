@@ -2,11 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer } from 'expo-audio';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/api/client';
 import type { PronunciationResult, Word } from '@/api/types';
 import { BackButton } from '@/components/BackButton';
+import { ConfidenceBadge } from '@/components/ConfidenceBadge';
 import { GradientScreen } from '@/components/GradientScreen';
 import { IconButton } from '@/components/IconButton';
 import { MicButton } from '@/components/MicButton';
@@ -16,6 +17,7 @@ import { usePlayAudio } from '@/hooks/usePlayAudio';
 import { useRecorder } from '@/hooks/useRecorder';
 import { useAppState } from '@/state/AppState';
 import { colors, fonts, radius, shadow, spacing } from '@/theme';
+import { showAlert } from '@/utils/alert';
 
 /** Word detail + pronunciation practice: hear it, say it, get a score. */
 export default function WordPractice() {
@@ -63,7 +65,7 @@ export default function WordPractice() {
       setResult(r);
       if (r.status === 'scored' && r.score !== null) await recordWordPractice(word.id, r.score);
     } catch {
-      Alert.alert('Could not score that', 'Check your connection and try again.');
+      showAlert('Could not score that', 'Check your connection and try again.');
     } finally {
       setBusy(false);
     }
@@ -109,6 +111,8 @@ export default function WordPractice() {
               <Text style={styles.rohingya}>
                 {word.rohingya ?? word.rohingyalish ?? 'Not translated yet'}
               </Text>
+              {/* Only shown when the entry has a scored reference translation. */}
+              {word.confidence != null && <ConfidenceBadge value={word.confidence} />}
               <View style={styles.hearRow}>
                 <IconButton
                   variant="glass"

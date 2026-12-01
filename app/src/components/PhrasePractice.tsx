@@ -1,6 +1,6 @@
 import { useAudioPlayer } from 'expo-audio';
 import { useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { api } from '@/api/client';
 import { davidDemoPhrases } from '@/api/davidPhrases';
 import { IconButton } from '@/components/IconButton';
@@ -8,6 +8,7 @@ import { MicButton } from '@/components/MicButton';
 import { ScoreBadge } from '@/components/ScoreBadge';
 import { useRecorder } from '@/hooks/useRecorder';
 import { colors, fonts, radius, spacing } from '@/theme';
+import { showAlert } from '@/utils/alert';
 
 type Attempt = { uri: string; score: number };
 
@@ -32,7 +33,7 @@ export function PhrasePractice() {
       const score = 55 + Math.floor(Math.random() * 41);
       setAttempts((prev) => ({ ...prev, [phrase.id]: { uri, score } }));
     } catch {
-      Alert.alert('Could not submit recording', 'Please try again.');
+      showAlert('Could not submit recording', 'Please try again.');
     } finally {
       setUploading(false);
     }
@@ -45,7 +46,7 @@ export function PhrasePractice() {
       replay.replace({ uri: attempt.uri });
       replay.play();
     } catch {
-      Alert.alert('Could not replay recording', 'Please try recording again.');
+      showAlert('Could not replay recording', 'Please try recording again.');
     }
   };
 
