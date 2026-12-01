@@ -5,8 +5,8 @@
   "unique_word_headwords": 200,
   "valid_images": 310,
   "image_dimensions": [
-    1024,
-    1024
+    512,
+    512
   ],
   "unique_image_hashes": 310,
   "audio_fields": 310,

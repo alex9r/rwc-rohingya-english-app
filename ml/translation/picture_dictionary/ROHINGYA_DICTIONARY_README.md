@@ -9,7 +9,7 @@ Load `rohingya_dictionary_200_words_and_phrases.json` as UTF-8 JSON. This packag
 - `rohingya`: the preserved source spelling, including diacritics and transcription marks.
 - `english`: the English meaning. `english_meanings` preserves multiple meanings where entries were consolidated.
 - `definition`: a short English explanation of the meaning.
-- `image_url`: a portable relative path to a matching PNG.
+- `image_url`: a portable relative path to a matching WebP illustration.
 - `english_audio`: a relative path and metadata for the English text-to-speech placeholder; the audio is machine-generated and unvalidated.
 - `source_references` and `source_entries`: published references and original file/entry pointers.
 
@@ -20,12 +20,12 @@ All entries use `rohingya_001` through `rohingya_310`. Available pictures use th
 ```text
 rohingya_dictionary_200_words_and_phrases.json
 Images_2/
-  rohingya_001.png
+  rohingya_001.webp
   ...
-  rohingya_310.png
+  rohingya_310.webp
 ```
 
-Vocabulary uses IDs 001–200. Phrases use IDs 201–310. Keep the JSON beside `Images_2`, or resolve its relative image paths against your app's asset root. All delivered PNGs are 1024 × 1024 pixels. Existing original image filenames were preserved; the unified names are additional copies.
+Vocabulary uses IDs 001–200. Phrases use IDs 201–310. Keep the JSON beside `Images_2`, or resolve its relative image paths against your app's asset root. The 310 app illustrations are 512 × 512 WebP files. Each filename keeps its catalog entry ID. The full image set is approximately 8.5 MB.
 
 English audio files are in `Audio/`, named `rohingya_001_audio_en_tts_placeholder.mp3` through `rohingya_310_audio_en_tts_placeholder.mp3`. The ID matches the catalog entry and its image. `audio_manifest.json` records the text, voice, and source details. These are English machine-generated placeholders; Rohingya recordings are not included.
 
@@ -52,6 +52,6 @@ Every entry remains pending native-speaker review. Published attestation and imp
 
 `rohingya_dictionary_provenance.json` preserves original entry metadata, source notes and attributions, and the picture prompt set. Some original metadata contains unverified examples; use the main catalog for import. Preserve applicable source attribution and licensing information when redistributing the material.
 
-The asset package reuses 98 existing pictures and adds 212 pictures made with the built-in image generation tool. The 110 phrase pictures are separate from the 200 vocabulary pictures.
+The asset package draws on 98 existing pictures and 212 pictures made with the built-in image generation tool. The provenance file records the edits to the hospital signs in entries 043 and 305 and the map pin in entry 225. The 110 phrase pictures are separate from the 200 vocabulary pictures.
 
 `rohingya_dictionary_validation.json` records structural and file checks. These checks do not replace linguistic review.

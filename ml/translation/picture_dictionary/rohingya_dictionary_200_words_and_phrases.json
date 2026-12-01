@@ -5,7 +5,7 @@
   "phrase_count": 110,
   "entry_count": 310,
   "image_directory": "Images_2",
-  "image_filename_pattern": "{id}.png",
+  "image_filename_pattern": "{id}.webp",
   "notes": [
     "The 200 vocabulary entries are separate from the complete phrases section.",
     "Vocabulary includes lexical compounds such as sore throat; complete example sentences are classified as phrases.",
@@ -71,7 +71,7 @@
       "definition": "A greeting used when meeting someone.",
       "part_of_speech": "interjection",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_001.png",
+      "image_url": "Images_2/rohingya_001.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -108,7 +108,7 @@
       "definition": "A farewell when leaving someone.",
       "part_of_speech": "interjection",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_002.png",
+      "image_url": "Images_2/rohingya_002.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -145,7 +145,7 @@
       "definition": "A greeting to receive a visitor.",
       "part_of_speech": "interjection / verb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_003.png",
+      "image_url": "Images_2/rohingya_003.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -182,7 +182,7 @@
       "definition": "An expression of gratitude.",
       "part_of_speech": "interjection",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_004.png",
+      "image_url": "Images_2/rohingya_004.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -219,7 +219,7 @@
       "definition": "A polite word used when making a request.",
       "part_of_speech": "politeness marker",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_005.png",
+      "image_url": "Images_2/rohingya_005.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -256,7 +256,7 @@
       "definition": "An apology or expression of regret.",
       "part_of_speech": "interjection / adjective",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_006.png",
+      "image_url": "Images_2/rohingya_006.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -293,7 +293,7 @@
       "definition": "An affirmative response.",
       "part_of_speech": "interjection",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_007.png",
+      "image_url": "Images_2/rohingya_007.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -330,7 +330,7 @@
       "definition": "A negative response.",
       "part_of_speech": "interjection",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_008.png",
+      "image_url": "Images_2/rohingya_008.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -367,7 +367,7 @@
       "definition": "An expression of agreement or acceptance.",
       "part_of_speech": "interjection",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_009.png",
+      "image_url": "Images_2/rohingya_009.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -408,7 +408,7 @@
       "definition": "Positive or satisfactory.",
       "part_of_speech": "adjective",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_010.png",
+      "image_url": "Images_2/rohingya_010.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -450,7 +450,7 @@
       "definition": "Feeling joy or pleasure.",
       "part_of_speech": "adjective",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_011.png",
+      "image_url": "Images_2/rohingya_011.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -487,7 +487,7 @@
       "definition": "Pleasant, kind, or agreeable.",
       "part_of_speech": "adjective",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_012.png",
+      "image_url": "Images_2/rohingya_012.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -524,7 +524,7 @@
       "definition": "In a satisfactory manner or state.",
       "part_of_speech": "adverb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_013.png",
+      "image_url": "Images_2/rohingya_013.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -561,7 +561,7 @@
       "definition": "The word by which a person is known.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_014.png",
+      "image_url": "Images_2/rohingya_014.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -598,7 +598,7 @@
       "definition": "A person with whom one has a bond of friendship.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_015.png",
+      "image_url": "Images_2/rohingya_015.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -635,7 +635,7 @@
       "definition": "People related by kinship or close household ties.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_016.png",
+      "image_url": "Images_2/rohingya_016.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -672,7 +672,7 @@
       "definition": "A person invited or welcomed to visit.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_017.png",
+      "image_url": "Images_2/rohingya_017.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -709,7 +709,7 @@
       "definition": "To encounter or come together with someone.",
       "part_of_speech": "verb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_018.png",
+      "image_url": "Images_2/rohingya_018.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -746,7 +746,7 @@
       "definition": "To present someone or oneself to another person.",
       "part_of_speech": "verb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_019.png",
+      "image_url": "Images_2/rohingya_019.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -783,7 +783,7 @@
       "definition": "To express gratitude to someone.",
       "part_of_speech": "verb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_020.png",
+      "image_url": "Images_2/rohingya_020.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -820,7 +820,7 @@
       "definition": "To assist someone.",
       "part_of_speech": "verb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_021.png",
+      "image_url": "Images_2/rohingya_021.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -857,7 +857,7 @@
       "definition": "To communicate by talking.",
       "part_of_speech": "verb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_022.png",
+      "image_url": "Images_2/rohingya_022.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -894,7 +894,7 @@
       "definition": "To pay attention to sounds or speech.",
       "part_of_speech": "verb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_023.png",
+      "image_url": "Images_2/rohingya_023.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -931,7 +931,7 @@
       "definition": "To comprehend meaning.",
       "part_of_speech": "verb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_024.png",
+      "image_url": "Images_2/rohingya_024.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -968,7 +968,7 @@
       "definition": "The present day.",
       "part_of_speech": "noun / adverb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_025.png",
+      "image_url": "Images_2/rohingya_025.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1005,7 +1005,7 @@
       "definition": "The day after today.",
       "part_of_speech": "noun / adverb",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_026.png",
+      "image_url": "Images_2/rohingya_026.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1042,7 +1042,7 @@
       "definition": "The early part of the day.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_027.png",
+      "image_url": "Images_2/rohingya_027.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1079,7 +1079,7 @@
       "definition": "The latter part of the day.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_028.png",
+      "image_url": "Images_2/rohingya_028.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1116,7 +1116,7 @@
       "definition": "A polite expression used to get attention or apologize for interrupting.",
       "part_of_speech": "lexical expression",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_029.png",
+      "image_url": "Images_2/rohingya_029.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1153,7 +1153,7 @@
       "definition": "Showing good manners and consideration for other people.",
       "part_of_speech": "adjective",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_030.png",
+      "image_url": "Images_2/rohingya_030.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1190,7 +1190,7 @@
       "definition": "Consideration and regard for another person.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_031.png",
+      "image_url": "Images_2/rohingya_031.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1227,7 +1227,7 @@
       "definition": "Caring and considerate toward other people.",
       "part_of_speech": "adjective",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_032.png",
+      "image_url": "Images_2/rohingya_032.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1264,7 +1264,7 @@
       "definition": "An initial presentation of yourself or another person.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_033.png",
+      "image_url": "Images_2/rohingya_033.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1301,7 +1301,7 @@
       "definition": "An exchange of speech between two or more people.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_034.png",
+      "image_url": "Images_2/rohingya_034.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1338,7 +1338,7 @@
       "definition": "A request asking someone to attend or join an event.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_035.png",
+      "image_url": "Images_2/rohingya_035.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1375,7 +1375,7 @@
       "definition": "Someone who comes to see a person or place.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_036.png",
+      "image_url": "Images_2/rohingya_036.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1412,7 +1412,7 @@
       "definition": "Feeling or expressing appreciation for help or kindness.",
       "part_of_speech": "adjective",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_037.png",
+      "image_url": "Images_2/rohingya_037.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1449,7 +1449,7 @@
       "definition": "A state of calm, harmony, or freedom from conflict.",
       "part_of_speech": "noun",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_038.png",
+      "image_url": "Images_2/rohingya_038.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1486,7 +1486,7 @@
       "definition": "A person trained and qualified to diagnose and treat illness.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_039.png",
+      "image_url": "Images_2/rohingya_039.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1523,7 +1523,7 @@
       "definition": "A clinician who cares for teeth and gums.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_040.png",
+      "image_url": "Images_2/rohingya_040.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1560,7 +1560,7 @@
       "definition": "A trained healthcare professional who provides care to patients.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_041.png",
+      "image_url": "Images_2/rohingya_041.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1597,7 +1597,7 @@
       "definition": "A person receiving medical care.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_042.png",
+      "image_url": "Images_2/rohingya_042.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1634,7 +1634,7 @@
       "definition": "A facility that provides medical care and treatment.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_043.png",
+      "image_url": "Images_2/rohingya_043.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1671,7 +1671,7 @@
       "definition": "A substance used to treat or relieve an illness or symptom.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_044.png",
+      "image_url": "Images_2/rohingya_044.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1708,7 +1708,7 @@
       "definition": "A small solid dose of medicine meant to be swallowed.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_045.png",
+      "image_url": "Images_2/rohingya_045.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1745,7 +1745,7 @@
       "definition": "An injury that breaks or damages skin or other tissue.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_046.png",
+      "image_url": "Images_2/rohingya_046.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1782,7 +1782,7 @@
       "definition": "The fluid that circulates through the heart and blood vessels.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_047.png",
+      "image_url": "Images_2/rohingya_047.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1819,7 +1819,7 @@
       "definition": "An unpleasant physical sensation such as hurting or aching.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_048.png",
+      "image_url": "Images_2/rohingya_048.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1856,7 +1856,7 @@
       "definition": "A person's physical condition and well-being.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_049.png",
+      "image_url": "Images_2/rohingya_049.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1893,7 +1893,7 @@
       "definition": "An illness that affects the normal functioning of the body.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_050.png",
+      "image_url": "Images_2/rohingya_050.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1930,7 +1930,7 @@
       "definition": "Pain or irritation in the throat.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_051.png",
+      "image_url": "Images_2/rohingya_051.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -1967,7 +1967,7 @@
       "definition": "A sudden expulsion of air from the lungs that makes a sharp sound.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_052.png",
+      "image_url": "Images_2/rohingya_052.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2004,7 +2004,7 @@
       "definition": "An operation carried out as a form of medical treatment.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_053.png",
+      "image_url": "Images_2/rohingya_053.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2041,7 +2041,7 @@
       "definition": "A chair with wheels that helps a person move around.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_054.png",
+      "image_url": "Images_2/rohingya_054.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2078,7 +2078,7 @@
       "definition": "The joint in the middle of the leg where it bends.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_055.png",
+      "image_url": "Images_2/rohingya_055.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2115,7 +2115,7 @@
       "definition": "The front of the body between the neck and the abdomen.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_056.png",
+      "image_url": "Images_2/rohingya_056.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2152,7 +2152,7 @@
       "definition": "A nose that feels congested or is difficult to breathe through.",
       "part_of_speech": "lexical expression",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_057.png",
+      "image_url": "Images_2/rohingya_057.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2189,7 +2189,7 @@
       "definition": "The air someone takes in or lets out when breathing.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_058.png",
+      "image_url": "Images_2/rohingya_058.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2226,7 +2226,7 @@
       "definition": "The top part of the human body containing the face and brain.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_059.png",
+      "image_url": "Images_2/rohingya_059.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2263,7 +2263,7 @@
       "definition": "The parts of the face used for seeing.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_060.png",
+      "image_url": "Images_2/rohingya_060.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2300,7 +2300,7 @@
       "definition": "The part of the body used for hearing.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_061.png",
+      "image_url": "Images_2/rohingya_061.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2337,7 +2337,7 @@
       "definition": "The part of the face used for smelling and breathing.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_062.png",
+      "image_url": "Images_2/rohingya_062.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2374,7 +2374,7 @@
       "definition": "The opening in the face used to eat, drink and speak.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_063.png",
+      "image_url": "Images_2/rohingya_063.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2411,7 +2411,7 @@
       "definition": "The hard structures in the mouth used for biting and chewing.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_064.png",
+      "image_url": "Images_2/rohingya_064.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2448,7 +2448,7 @@
       "definition": "The outer layer that covers the body.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_065.png",
+      "image_url": "Images_2/rohingya_065.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2485,7 +2485,7 @@
       "definition": "The movable part inside the mouth used for tasting, speaking and swallowing.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_066.png",
+      "image_url": "Images_2/rohingya_066.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2522,7 +2522,7 @@
       "definition": "An internal organ that holds food and helps digest it.",
       "part_of_speech": "noun",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_067.png",
+      "image_url": "Images_2/rohingya_067.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2559,7 +2559,7 @@
       "definition": "A leg with a broken bone.",
       "part_of_speech": "lexical expression",
       "category": "Healthcare",
-      "image_url": "Images_2/rohingya_068.png",
+      "image_url": "Images_2/rohingya_068.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2596,7 +2596,7 @@
       "definition": "A building used as a home.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_069.png",
+      "image_url": "Images_2/rohingya_069.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2633,7 +2633,7 @@
       "definition": "A panel that opens or closes an entrance.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_070.png",
+      "image_url": "Images_2/rohingya_070.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2670,7 +2670,7 @@
       "definition": "An opening, usually glazed, that admits light or lets people see outside.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_071.png",
+      "image_url": "Images_2/rohingya_071.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2707,7 +2707,7 @@
       "definition": "The surface of a room that people stand or walk on.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_072.png",
+      "image_url": "Images_2/rohingya_072.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2744,7 +2744,7 @@
       "definition": "An enclosed space within a building.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_073.png",
+      "image_url": "Images_2/rohingya_073.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2781,7 +2781,7 @@
       "definition": "Furniture or bedding used for sleeping.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_074.png",
+      "image_url": "Images_2/rohingya_074.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2818,7 +2818,7 @@
       "definition": "A device that produces light.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_075.png",
+      "image_url": "Images_2/rohingya_075.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2855,7 +2855,7 @@
       "definition": "Items worn on the body.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_076.png",
+      "image_url": "Images_2/rohingya_076.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2892,7 +2892,7 @@
       "definition": "A garment worn on the upper body.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_077.png",
+      "image_url": "Images_2/rohingya_077.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2929,7 +2929,7 @@
       "definition": "Footwear covering or protecting the feet.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_078.png",
+      "image_url": "Images_2/rohingya_078.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -2966,7 +2966,7 @@
       "definition": "A flexible container for carrying things.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_079.png",
+      "image_url": "Images_2/rohingya_079.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3003,7 +3003,7 @@
       "definition": "A device used to make calls and send messages.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_080.png",
+      "image_url": "Images_2/rohingya_080.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3040,7 +3040,7 @@
       "definition": "A device that displays the time.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_081.png",
+      "image_url": "Images_2/rohingya_081.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3077,7 +3077,7 @@
       "definition": "An object used to open a lock.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_082.png",
+      "image_url": "Images_2/rohingya_082.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3114,7 +3114,7 @@
       "definition": "A short garment worn over other clothes.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_083.png",
+      "image_url": "Images_2/rohingya_083.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3151,7 +3151,7 @@
       "definition": "A folding cover held overhead for protection from rain or sun.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_084.png",
+      "image_url": "Images_2/rohingya_084.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3188,7 +3188,7 @@
       "definition": "A device or medium for watching broadcast or recorded programs.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_085.png",
+      "image_url": "Images_2/rohingya_085.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3225,7 +3225,7 @@
       "definition": "A rigid container, often with a lid.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_086.png",
+      "image_url": "Images_2/rohingya_086.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3262,7 +3262,7 @@
       "definition": "A small drinking vessel.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_087.png",
+      "image_url": "Images_2/rohingya_087.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3299,7 +3299,7 @@
       "definition": "A container with a narrow opening.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_088.png",
+      "image_url": "Images_2/rohingya_088.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3336,7 +3336,7 @@
       "definition": "A flat dish used for serving food.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_089.png",
+      "image_url": "Images_2/rohingya_089.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3373,7 +3373,7 @@
       "definition": "A deep, rounded container used for holding food or liquid.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_090.png",
+      "image_url": "Images_2/rohingya_090.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3410,7 +3410,7 @@
       "definition": "Lenses in a frame worn in front of the eyes.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_091.png",
+      "image_url": "Images_2/rohingya_091.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3447,7 +3447,7 @@
       "definition": "A writing or drawing tool with a solid core.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_092.png",
+      "image_url": "Images_2/rohingya_092.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3484,7 +3484,7 @@
       "definition": "A written message sent to someone.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_093.png",
+      "image_url": "Images_2/rohingya_093.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3521,7 +3521,7 @@
       "definition": "A publication containing news and related material.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_094.png",
+      "image_url": "Images_2/rohingya_094.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3558,7 +3558,7 @@
       "definition": "A small mirror designed to be held in one hand.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_095.png",
+      "image_url": "Images_2/rohingya_095.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3595,7 +3595,7 @@
       "definition": "A task or activity that someone is doing.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_096.png",
+      "image_url": "Images_2/rohingya_096.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3632,7 +3632,7 @@
       "definition": "A written or printed work made up of pages.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_097.png",
+      "image_url": "Images_2/rohingya_097.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3669,7 +3669,7 @@
       "definition": "A visual image, such as a photograph.",
       "part_of_speech": "noun",
       "category": "Daily Life",
-      "image_url": "Images_2/rohingya_098.png",
+      "image_url": "Images_2/rohingya_098.webp",
       "validation_status": "corpus_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3706,7 +3706,7 @@
       "definition": "A position of paid employment.",
       "part_of_speech": "noun",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_099.png",
+      "image_url": "Images_2/rohingya_099.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3750,7 +3750,7 @@
       "definition": "Regular payment received for doing a job.",
       "part_of_speech": "noun",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_100.png",
+      "image_url": "Images_2/rohingya_100.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3792,7 +3792,7 @@
       "definition": "A place where administrative or professional work is done.",
       "part_of_speech": "noun",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_101.png",
+      "image_url": "Images_2/rohingya_101.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3835,7 +3835,7 @@
       "definition": "A gathering of people to discuss something.",
       "part_of_speech": "noun",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_102.png",
+      "image_url": "Images_2/rohingya_102.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3878,7 +3878,7 @@
       "definition": "An organization that carries out business.",
       "part_of_speech": "noun",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_103.png",
+      "image_url": "Images_2/rohingya_103.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3922,7 +3922,7 @@
       "definition": "A building where goods are manufactured.",
       "part_of_speech": "noun",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_104.png",
+      "image_url": "Images_2/rohingya_104.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -3966,7 +3966,7 @@
       "definition": "Arriving or happening after the expected time.",
       "part_of_speech": "adjective",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_105.png",
+      "image_url": "Images_2/rohingya_105.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4010,7 +4010,7 @@
       "definition": "Occupied with work or other activities.",
       "part_of_speech": "adjective",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_106.png",
+      "image_url": "Images_2/rohingya_106.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4053,7 +4053,7 @@
       "definition": "Knowledge or skill gained by doing something.",
       "part_of_speech": "noun",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_107.png",
+      "image_url": "Images_2/rohingya_107.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4095,7 +4095,7 @@
       "definition": "To contact someone by telephone.",
       "part_of_speech": "verb",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_108.png",
+      "image_url": "Images_2/rohingya_108.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4139,7 +4139,7 @@
       "definition": "The hours, minutes and moments by which events are measured.",
       "part_of_speech": "noun",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_109.png",
+      "image_url": "Images_2/rohingya_109.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4183,7 +4183,7 @@
       "definition": "Payment for the use of a home or other property.",
       "part_of_speech": "noun",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_110.png",
+      "image_url": "Images_2/rohingya_110.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4226,7 +4226,7 @@
       "definition": "Conditions outside, such as sunshine, rain or wind.",
       "part_of_speech": "noun",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_111.png",
+      "image_url": "Images_2/rohingya_111.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4270,7 +4270,7 @@
       "definition": "Water falling from clouds in drops.",
       "part_of_speech": "noun",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_112.png",
+      "image_url": "Images_2/rohingya_112.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4314,7 +4314,7 @@
       "definition": "Coins, banknotes or funds used to buy things.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_113.png",
+      "image_url": "Images_2/rohingya_113.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4358,7 +4358,7 @@
       "definition": "The amount of money needed to buy something.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_114.png",
+      "image_url": "Images_2/rohingya_114.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4402,7 +4402,7 @@
       "definition": "To obtain something by paying for it.",
       "part_of_speech": "verb",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_115.png",
+      "image_url": "Images_2/rohingya_115.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4446,7 +4446,7 @@
       "definition": "A place where goods are sold.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_116.png",
+      "image_url": "Images_2/rohingya_116.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4490,7 +4490,7 @@
       "definition": "A place where sellers offer goods to customers.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_117.png",
+      "image_url": "Images_2/rohingya_117.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4534,7 +4534,7 @@
       "definition": "An aquatic animal with gills and fins, also used as food.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_118.png",
+      "image_url": "Images_2/rohingya_118.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4578,7 +4578,7 @@
       "definition": "Animal flesh used as food.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_119.png",
+      "image_url": "Images_2/rohingya_119.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4622,7 +4622,7 @@
       "definition": "A shelled reproductive body laid by a bird, commonly eaten as food.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_120.png",
+      "image_url": "Images_2/rohingya_120.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4666,7 +4666,7 @@
       "definition": "A seed-bearing plant product, often sweet and eaten as food.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_121.png",
+      "image_url": "Images_2/rohingya_121.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4709,7 +4709,7 @@
       "definition": "A drink made from roasted coffee beans.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_122.png",
+      "image_url": "Images_2/rohingya_122.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4753,7 +4753,7 @@
       "definition": "A drink made by steeping tea leaves in hot water.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_123.png",
+      "image_url": "Images_2/rohingya_123.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4797,7 +4797,7 @@
       "definition": "A crystalline substance used to season food.",
       "part_of_speech": "noun",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_124.png",
+      "image_url": "Images_2/rohingya_124.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4841,7 +4841,7 @@
       "definition": "To experience injury, pain or suffering.",
       "part_of_speech": "verb",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_125.png",
+      "image_url": "Images_2/rohingya_125.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4885,7 +4885,7 @@
       "definition": "Needing rest after effort or lack of sleep.",
       "part_of_speech": "adjective",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_126.png",
+      "image_url": "Images_2/rohingya_126.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4929,7 +4929,7 @@
       "definition": "A large road vehicle that carries passengers.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_127.png",
+      "image_url": "Images_2/rohingya_127.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -4973,7 +4973,7 @@
       "definition": "Connected railway vehicles that carry passengers or goods.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_128.png",
+      "image_url": "Images_2/rohingya_128.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5017,7 +5017,7 @@
       "definition": "A document that gives permission to travel or enter somewhere.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_129.png",
+      "image_url": "Images_2/rohingya_129.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5059,7 +5059,7 @@
       "definition": "A place where trains or other public transport stop.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_130.png",
+      "image_url": "Images_2/rohingya_130.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5103,7 +5103,7 @@
       "definition": "A road vehicle used to carry people.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_131.png",
+      "image_url": "Images_2/rohingya_131.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5147,7 +5147,7 @@
       "definition": "A route used for travel from one place to another.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_132.png",
+      "image_url": "Images_2/rohingya_132.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5191,7 +5191,7 @@
       "definition": "An aircraft with wings used for air travel.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_133.png",
+      "image_url": "Images_2/rohingya_133.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5235,7 +5235,7 @@
       "definition": "A place designed for someone to sit.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_134.png",
+      "image_url": "Images_2/rohingya_134.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5279,7 +5279,7 @@
       "definition": "To move on foot at an ordinary pace.",
       "part_of_speech": "verb",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_135.png",
+      "image_url": "Images_2/rohingya_135.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5323,7 +5323,7 @@
       "definition": "With speed or without delay.",
       "part_of_speech": "adverb",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_136.png",
+      "image_url": "Images_2/rohingya_136.webp",
       "validation_status": "supplied_key_term_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5367,7 +5367,7 @@
       "definition": "A male parent.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_137.png",
+      "image_url": "Images_2/rohingya_137.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5409,7 +5409,7 @@
       "definition": "A female parent.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_138.png",
+      "image_url": "Images_2/rohingya_138.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5451,7 +5451,7 @@
       "definition": "A young person who is not yet an adult.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_139.png",
+      "image_url": "Images_2/rohingya_139.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5493,7 +5493,7 @@
       "definition": "A boy or man who shares a parent with someone.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_140.png",
+      "image_url": "Images_2/rohingya_140.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5535,7 +5535,7 @@
       "definition": "A girl or woman who shares a parent with someone.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_141.png",
+      "image_url": "Images_2/rohingya_141.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5577,7 +5577,7 @@
       "definition": "A very young child.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_142.png",
+      "image_url": "Images_2/rohingya_142.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5619,7 +5619,7 @@
       "definition": "A male child in relation to his parent.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_143.png",
+      "image_url": "Images_2/rohingya_143.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5661,7 +5661,7 @@
       "definition": "A female child in relation to her parent.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_144.png",
+      "image_url": "Images_2/rohingya_144.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5703,7 +5703,7 @@
       "definition": "A married man in relation to his spouse.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_145.png",
+      "image_url": "Images_2/rohingya_145.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5745,7 +5745,7 @@
       "definition": "A married woman in relation to her spouse.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_146.png",
+      "image_url": "Images_2/rohingya_146.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5787,7 +5787,7 @@
       "definition": "The father of a parent.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_147.png",
+      "image_url": "Images_2/rohingya_147.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5829,7 +5829,7 @@
       "definition": "Something eaten to nourish the body.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_148.png",
+      "image_url": "Images_2/rohingya_148.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5871,7 +5871,7 @@
       "definition": "An individual human being.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_149.png",
+      "image_url": "Images_2/rohingya_149.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5913,7 +5913,7 @@
       "definition": "An adult female person.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_150.png",
+      "image_url": "Images_2/rohingya_150.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5955,7 +5955,7 @@
       "definition": "A male child.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_151.png",
+      "image_url": "Images_2/rohingya_151.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -5997,7 +5997,7 @@
       "definition": "A female child.",
       "part_of_speech": "noun",
       "category": "Family",
-      "image_url": "Images_2/rohingya_152.png",
+      "image_url": "Images_2/rohingya_152.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6039,7 +6039,7 @@
       "definition": "The clear liquid used for drinking and washing.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_153.png",
+      "image_url": "Images_2/rohingya_153.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6081,7 +6081,7 @@
       "definition": "Small grains eaten as a staple food.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_154.png",
+      "image_url": "Images_2/rohingya_154.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6123,7 +6123,7 @@
       "definition": "A food made from flour and water and then baked or cooked.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_155.png",
+      "image_url": "Images_2/rohingya_155.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6165,7 +6165,7 @@
       "definition": "A pale nutritious liquid produced by mammals and used as a drink.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_156.png",
+      "image_url": "Images_2/rohingya_156.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6207,7 +6207,7 @@
       "definition": "A long fruit with a peel and soft flesh.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_157.png",
+      "image_url": "Images_2/rohingya_157.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6249,7 +6249,7 @@
       "definition": "A round firm fruit with edible skin.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_158.png",
+      "image_url": "Images_2/rohingya_158.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6291,7 +6291,7 @@
       "definition": "A round citrus fruit with a thick peel.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_159.png",
+      "image_url": "Images_2/rohingya_159.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6333,7 +6333,7 @@
       "definition": "A starchy underground vegetable.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_160.png",
+      "image_url": "Images_2/rohingya_160.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6375,7 +6375,7 @@
       "definition": "A layered vegetable bulb used in cooking.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_161.png",
+      "image_url": "Images_2/rohingya_161.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6417,7 +6417,7 @@
       "definition": "A juicy fruit commonly used as a vegetable.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_162.png",
+      "image_url": "Images_2/rohingya_162.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6459,7 +6459,7 @@
       "definition": "A crisp root vegetable commonly orange in color.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_163.png",
+      "image_url": "Images_2/rohingya_163.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6501,7 +6501,7 @@
       "definition": "A domestic bird commonly kept for eggs or meat.",
       "part_of_speech": "noun",
       "category": "Animals",
-      "image_url": "Images_2/rohingya_164.png",
+      "image_url": "Images_2/rohingya_164.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6543,7 +6543,7 @@
       "definition": "A plant or part of a plant used as food.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_165.png",
+      "image_url": "Images_2/rohingya_165.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6585,7 +6585,7 @@
       "definition": "A sweet substance used to flavor food and drinks.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_166.png",
+      "image_url": "Images_2/rohingya_166.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6627,7 +6627,7 @@
       "definition": "A liquid fat used in cooking.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_167.png",
+      "image_url": "Images_2/rohingya_167.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6669,7 +6669,7 @@
       "definition": "A fine powder made by grinding grain.",
       "part_of_speech": "noun",
       "category": "Food",
-      "image_url": "Images_2/rohingya_168.png",
+      "image_url": "Images_2/rohingya_168.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6711,7 +6711,7 @@
       "definition": "A piece of furniture with a flat top used for work or meals.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_169.png",
+      "image_url": "Images_2/rohingya_169.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6753,7 +6753,7 @@
       "definition": "A seat for one person, usually with a back and legs.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_170.png",
+      "image_url": "Images_2/rohingya_170.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6795,7 +6795,7 @@
       "definition": "A utensil with a shallow bowl and a handle.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_171.png",
+      "image_url": "Images_2/rohingya_171.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6837,7 +6837,7 @@
       "definition": "A utensil with prongs used to pick up food.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_172.png",
+      "image_url": "Images_2/rohingya_172.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6879,7 +6879,7 @@
       "definition": "A tool with a blade and handle used for cutting.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_173.png",
+      "image_url": "Images_2/rohingya_173.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6921,7 +6921,7 @@
       "definition": "A deep container used for cooking or holding things.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_174.png",
+      "image_url": "Images_2/rohingya_174.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -6963,7 +6963,7 @@
       "definition": "A substance used with water for cleaning.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_175.png",
+      "image_url": "Images_2/rohingya_175.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7005,7 +7005,7 @@
       "definition": "An absorbent cloth used for drying.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_176.png",
+      "image_url": "Images_2/rohingya_176.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7047,7 +7047,7 @@
       "definition": "An open container with a handle used for carrying liquids or other things.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_177.png",
+      "image_url": "Images_2/rohingya_177.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7089,7 +7089,7 @@
       "definition": "A woven container used for holding or carrying things.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_178.png",
+      "image_url": "Images_2/rohingya_178.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7131,7 +7131,7 @@
       "definition": "A small brush used to clean teeth.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_179.png",
+      "image_url": "Images_2/rohingya_179.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7173,7 +7173,7 @@
       "definition": "A long-handled brush used to sweep floors.",
       "part_of_speech": "noun",
       "category": "Household",
-      "image_url": "Images_2/rohingya_180.png",
+      "image_url": "Images_2/rohingya_180.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7215,7 +7215,7 @@
       "definition": "The star that gives Earth light and warmth.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_181.png",
+      "image_url": "Images_2/rohingya_181.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7257,7 +7257,7 @@
       "definition": "Earth’s natural satellite, visible in the night sky.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_182.png",
+      "image_url": "Images_2/rohingya_182.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7299,7 +7299,7 @@
       "definition": "A large plant with a woody trunk and branches.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_183.png",
+      "image_url": "Images_2/rohingya_183.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7341,7 +7341,7 @@
       "definition": "The blooming part of a plant.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_184.png",
+      "image_url": "Images_2/rohingya_184.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7383,7 +7383,7 @@
       "definition": "A usually green flat part of a plant.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_185.png",
+      "image_url": "Images_2/rohingya_185.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7425,7 +7425,7 @@
       "definition": "A natural stream of water flowing across land.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_186.png",
+      "image_url": "Images_2/rohingya_186.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7467,7 +7467,7 @@
       "definition": "A large area of salt water.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_187.png",
+      "image_url": "Images_2/rohingya_187.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7509,7 +7509,7 @@
       "definition": "The open space above the ground.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_188.png",
+      "image_url": "Images_2/rohingya_188.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7551,7 +7551,7 @@
       "definition": "A distant luminous object seen as a point of light in the night sky.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_189.png",
+      "image_url": "Images_2/rohingya_189.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7593,7 +7593,7 @@
       "definition": "A visible mass of tiny water droplets or ice crystals in the sky.",
       "part_of_speech": "noun",
       "category": "Nature",
-      "image_url": "Images_2/rohingya_190.png",
+      "image_url": "Images_2/rohingya_190.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7635,7 +7635,7 @@
       "definition": "A place where students learn.",
       "part_of_speech": "noun",
       "category": "Places",
-      "image_url": "Images_2/rohingya_191.png",
+      "image_url": "Images_2/rohingya_191.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7677,7 +7677,7 @@
       "definition": "A business that keeps and manages money.",
       "part_of_speech": "noun",
       "category": "Places",
-      "image_url": "Images_2/rohingya_192.png",
+      "image_url": "Images_2/rohingya_192.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7719,7 +7719,7 @@
       "definition": "A two-wheeled vehicle moved by pedals.",
       "part_of_speech": "noun",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_193.png",
+      "image_url": "Images_2/rohingya_193.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7761,7 +7761,7 @@
       "definition": "A structure that carries people or vehicles across a gap.",
       "part_of_speech": "noun",
       "category": "Places",
-      "image_url": "Images_2/rohingya_194.png",
+      "image_url": "Images_2/rohingya_194.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7803,7 +7803,7 @@
       "definition": "The part at the end of an arm used for holding and touching.",
       "part_of_speech": "noun",
       "category": "Body",
-      "image_url": "Images_2/rohingya_195.png",
+      "image_url": "Images_2/rohingya_195.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7845,7 +7845,7 @@
       "definition": "The upper limb between the shoulder and hand.",
       "part_of_speech": "noun",
       "category": "Body",
-      "image_url": "Images_2/rohingya_196.png",
+      "image_url": "Images_2/rohingya_196.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7887,7 +7887,7 @@
       "definition": "One of the digits of a hand.",
       "part_of_speech": "noun",
       "category": "Body",
-      "image_url": "Images_2/rohingya_197.png",
+      "image_url": "Images_2/rohingya_197.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7929,7 +7929,7 @@
       "definition": "The organ that pumps blood around the body.",
       "part_of_speech": "noun",
       "category": "Body",
-      "image_url": "Images_2/rohingya_198.png",
+      "image_url": "Images_2/rohingya_198.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -7971,7 +7971,7 @@
       "definition": "The rear part of the human torso.",
       "part_of_speech": "noun",
       "category": "Body",
-      "image_url": "Images_2/rohingya_199.png",
+      "image_url": "Images_2/rohingya_199.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8013,7 +8013,7 @@
       "definition": "A domesticated animal often kept as a companion.",
       "part_of_speech": "noun",
       "category": "Animals",
-      "image_url": "Images_2/rohingya_200.png",
+      "image_url": "Images_2/rohingya_200.webp",
       "validation_status": "dictionary_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8057,7 +8057,7 @@
       "definition": "Saying you applied for a job.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_201.png",
+      "image_url": "Images_2/rohingya_201.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8096,7 +8096,7 @@
       "definition": "Politely saying you have no experience.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_202.png",
+      "image_url": "Images_2/rohingya_202.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8135,7 +8135,7 @@
       "definition": "Saying you used to have a job somewhere.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_203.png",
+      "image_url": "Images_2/rohingya_203.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8174,7 +8174,7 @@
       "definition": "Saying you don't want to work as a waiter.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_204.png",
+      "image_url": "Images_2/rohingya_204.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8213,7 +8213,7 @@
       "definition": "Asking where someone works.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_205.png",
+      "image_url": "Images_2/rohingya_205.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8252,7 +8252,7 @@
       "definition": "Saying you don't work on weekends.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_206.png",
+      "image_url": "Images_2/rohingya_206.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8291,7 +8291,7 @@
       "definition": "Saying you'll be busy until 2:30.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_207.png",
+      "image_url": "Images_2/rohingya_207.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8330,7 +8330,7 @@
       "definition": "Asking whether you can go home early.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_208.png",
+      "image_url": "Images_2/rohingya_208.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8369,7 +8369,7 @@
       "definition": "Promising not to be late.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_209.png",
+      "image_url": "Images_2/rohingya_209.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8408,7 +8408,7 @@
       "definition": "Saying it looks like you'll be late again.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_210.png",
+      "image_url": "Images_2/rohingya_210.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8447,7 +8447,7 @@
       "definition": "Asking a co-worker whether they have a meeting.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_211.png",
+      "image_url": "Images_2/rohingya_211.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8486,7 +8486,7 @@
       "definition": "Inviting someone back to your office.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_212.png",
+      "image_url": "Images_2/rohingya_212.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8525,7 +8525,7 @@
       "definition": "Saying you have a huge amount of work.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_213.png",
+      "image_url": "Images_2/rohingya_213.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8564,7 +8564,7 @@
       "definition": "Saying you got a big pay raise.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_214.png",
+      "image_url": "Images_2/rohingya_214.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8603,7 +8603,7 @@
       "definition": "Saying you don't understand what the problem is.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_215.png",
+      "image_url": "Images_2/rohingya_215.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8642,7 +8642,7 @@
       "definition": "Asking what something means.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_216.png",
+      "image_url": "Images_2/rohingya_216.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8681,7 +8681,7 @@
       "definition": "Asking someone to explain something to you.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_217.png",
+      "image_url": "Images_2/rohingya_217.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8720,7 +8720,7 @@
       "definition": "Offering help to a woman politely.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_218.png",
+      "image_url": "Images_2/rohingya_218.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8759,7 +8759,7 @@
       "definition": "Saying you can't do this without their help.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_219.png",
+      "image_url": "Images_2/rohingya_219.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8798,7 +8798,7 @@
       "definition": "Thanking someone for their guidance.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_220.png",
+      "image_url": "Images_2/rohingya_220.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8837,7 +8837,7 @@
       "definition": "Asking someone to excuse you for a moment.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_221.png",
+      "image_url": "Images_2/rohingya_221.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8876,7 +8876,7 @@
       "definition": "Inviting guests in and telling them to make themselves at home.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_222.png",
+      "image_url": "Images_2/rohingya_222.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8915,7 +8915,7 @@
       "definition": "Asking when someone's rent is due.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_223.png",
+      "image_url": "Images_2/rohingya_223.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8954,7 +8954,7 @@
       "definition": "Asking who is knocking at the door.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_224.png",
+      "image_url": "Images_2/rohingya_224.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -8993,7 +8993,7 @@
       "definition": "Asking where in Canada someone is from.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_225.png",
+      "image_url": "Images_2/rohingya_225.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9032,7 +9032,7 @@
       "definition": "Asking when someone started learning English.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_226.png",
+      "image_url": "Images_2/rohingya_226.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9071,7 +9071,7 @@
       "definition": "Saying the weather is really bad.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_227.png",
+      "image_url": "Images_2/rohingya_227.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9110,7 +9110,7 @@
       "definition": "Saying it will probably rain tomorrow.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_228.png",
+      "image_url": "Images_2/rohingya_228.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9149,7 +9149,7 @@
       "definition": "Asking someone to call you after they talk to others.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_229.png",
+      "image_url": "Images_2/rohingya_229.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9188,7 +9188,7 @@
       "definition": "Asking whether someone charged their phone battery.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_230.png",
+      "image_url": "Images_2/rohingya_230.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9227,7 +9227,7 @@
       "definition": "Saying you need more time.",
       "part_of_speech": "phrase",
       "category": "Everyday",
-      "image_url": "Images_2/rohingya_231.png",
+      "image_url": "Images_2/rohingya_231.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9266,7 +9266,7 @@
       "definition": "Asking for the closest large store.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_232.png",
+      "image_url": "Images_2/rohingya_232.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9305,7 +9305,7 @@
       "definition": "Saying you like to shop at the local market.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_233.png",
+      "image_url": "Images_2/rohingya_233.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9344,7 +9344,7 @@
       "definition": "Telling someone a store's closing time.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_234.png",
+      "image_url": "Images_2/rohingya_234.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9383,7 +9383,7 @@
       "definition": "Asking where someone bought something.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_235.png",
+      "image_url": "Images_2/rohingya_235.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9422,7 +9422,7 @@
       "definition": "Comparing two items and saying one is better.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_236.png",
+      "image_url": "Images_2/rohingya_236.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9461,7 +9461,7 @@
       "definition": "Saying eggs spoil quickly in hot weather.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_237.png",
+      "image_url": "Images_2/rohingya_237.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9500,7 +9500,7 @@
       "definition": "Asking why someone doesn't eat pork.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_238.png",
+      "image_url": "Images_2/rohingya_238.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9539,7 +9539,7 @@
       "definition": "Saying you prefer fish to meat.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_239.png",
+      "image_url": "Images_2/rohingya_239.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9578,7 +9578,7 @@
       "definition": "Offering someone coffee.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_240.png",
+      "image_url": "Images_2/rohingya_240.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9617,7 +9617,7 @@
       "definition": "Politely asking someone to pass the salt.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_241.png",
+      "image_url": "Images_2/rohingya_241.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9656,7 +9656,7 @@
       "definition": "Suggesting you go and eat something.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_242.png",
+      "image_url": "Images_2/rohingya_242.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9695,7 +9695,7 @@
       "definition": "Saying you still have some money with you.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_243.png",
+      "image_url": "Images_2/rohingya_243.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9734,7 +9734,7 @@
       "definition": "Saying the machine rejected your credit card.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_244.png",
+      "image_url": "Images_2/rohingya_244.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9773,7 +9773,7 @@
       "definition": "Saying what you bought at a shop and how much.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_245.png",
+      "image_url": "Images_2/rohingya_245.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9812,7 +9812,7 @@
       "definition": "Saying you had a headache and couldn't do something.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_246.png",
+      "image_url": "Images_2/rohingya_246.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9851,7 +9851,7 @@
       "definition": "Saying your tooth hurts very badly.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_247.png",
+      "image_url": "Images_2/rohingya_247.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9890,7 +9890,7 @@
       "definition": "Saying your stomach started to hurt after eating.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_248.png",
+      "image_url": "Images_2/rohingya_248.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9929,7 +9929,7 @@
       "definition": "Saying a shooting pain goes into your right leg.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_249.png",
+      "image_url": "Images_2/rohingya_249.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -9968,7 +9968,7 @@
       "definition": "Saying you taste blood when you cough.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_250.png",
+      "image_url": "Images_2/rohingya_250.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10007,7 +10007,7 @@
       "definition": "Saying someone got tired quickly.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_251.png",
+      "image_url": "Images_2/rohingya_251.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10046,7 +10046,7 @@
       "definition": "Saying a grandmother hurt her leg in a fall.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_252.png",
+      "image_url": "Images_2/rohingya_252.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10085,7 +10085,7 @@
       "definition": "Asking someone to stop the bleeding from a wound.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_253.png",
+      "image_url": "Images_2/rohingya_253.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10124,7 +10124,7 @@
       "definition": "Saying there is a first aid kit in the bathroom.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_254.png",
+      "image_url": "Images_2/rohingya_254.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10163,7 +10163,7 @@
       "definition": "Asking the doctor what they think.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_255.png",
+      "image_url": "Images_2/rohingya_255.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10202,7 +10202,7 @@
       "definition": "Asking whether a treatment will hurt.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_256.png",
+      "image_url": "Images_2/rohingya_256.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10241,7 +10241,7 @@
       "definition": "Saying that stress causes high blood pressure.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_257.png",
+      "image_url": "Images_2/rohingya_257.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10280,7 +10280,7 @@
       "definition": "Saying regular exercise is very good for your health.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_258.png",
+      "image_url": "Images_2/rohingya_258.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10319,7 +10319,7 @@
       "definition": "Asking passengers to stay seated until the bus has stopped.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_259.png",
+      "image_url": "Images_2/rohingya_259.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10358,7 +10358,7 @@
       "definition": "Telling someone you kept a seat for them.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_260.png",
+      "image_url": "Images_2/rohingya_260.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10397,7 +10397,7 @@
       "definition": "Saying there are very few passengers on the train.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_261.png",
+      "image_url": "Images_2/rohingya_261.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10436,7 +10436,7 @@
       "definition": "Warning someone they will miss the train if they don't hurry.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_262.png",
+      "image_url": "Images_2/rohingya_262.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10475,7 +10475,7 @@
       "definition": "Saying when your airport shuttle bus leaves.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_263.png",
+      "image_url": "Images_2/rohingya_263.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10514,7 +10514,7 @@
       "definition": "Asking whether you can board this plane.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_264.png",
+      "image_url": "Images_2/rohingya_264.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10553,7 +10553,7 @@
       "definition": "Asking passengers to stay seated until the plane reaches the gate.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_265.png",
+      "image_url": "Images_2/rohingya_265.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10592,7 +10592,7 @@
       "definition": "Saying the shopping centre is a mile further down the road.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_266.png",
+      "image_url": "Images_2/rohingya_266.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10631,7 +10631,7 @@
       "definition": "Saying you can easily walk there from here.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_267.png",
+      "image_url": "Images_2/rohingya_267.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10670,7 +10670,7 @@
       "definition": "Reassuring someone that you are not lost.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_268.png",
+      "image_url": "Images_2/rohingya_268.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10709,7 +10709,7 @@
       "definition": "Saying a map is available if you ask for one.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_269.png",
+      "image_url": "Images_2/rohingya_269.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10748,7 +10748,7 @@
       "definition": "Telling someone to wait for the green light before crossing.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_270.png",
+      "image_url": "Images_2/rohingya_270.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10787,7 +10787,7 @@
       "definition": "Warning not to cross the tracks while the alarm is ringing.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_271.png",
+      "image_url": "Images_2/rohingya_271.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10826,7 +10826,7 @@
       "definition": "An instruction to take prescribed medication.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_272.png",
+      "image_url": "Images_2/rohingya_272.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10865,7 +10865,7 @@
       "definition": "Reporting that someone has discontinued their medication.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_273.png",
+      "image_url": "Images_2/rohingya_273.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10904,7 +10904,7 @@
       "definition": "Health advice that rest is important when unwell.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_274.png",
+      "image_url": "Images_2/rohingya_274.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10943,7 +10943,7 @@
       "definition": "Expressing hope that medical treatment will cure the illness.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_275.png",
+      "image_url": "Images_2/rohingya_275.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -10982,7 +10982,7 @@
       "definition": "Asking whether a bus route goes to the train station.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_276.png",
+      "image_url": "Images_2/rohingya_276.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11021,7 +11021,7 @@
       "definition": "Requesting a single-day transit pass.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_277.png",
+      "image_url": "Images_2/rohingya_277.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11060,7 +11060,7 @@
       "definition": "Asking about travel time to the station.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_278.png",
+      "image_url": "Images_2/rohingya_278.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11099,7 +11099,7 @@
       "definition": "Stating that you have not yet purchased a ticket.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_279.png",
+      "image_url": "Images_2/rohingya_279.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11138,7 +11138,7 @@
       "definition": "Politely requesting fish at a market or restaurant.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_280.png",
+      "image_url": "Images_2/rohingya_280.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11177,7 +11177,7 @@
       "definition": "Asking how to select fresh fish at a market.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_281.png",
+      "image_url": "Images_2/rohingya_281.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11216,7 +11216,7 @@
       "definition": "Offering fruit to someone.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_282.png",
+      "image_url": "Images_2/rohingya_282.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11255,7 +11255,7 @@
       "definition": "Expressing the need for someone to speak with, for support or guidance.",
       "part_of_speech": "phrase",
       "category": "Rules / Help",
-      "image_url": "Images_2/rohingya_283.png",
+      "image_url": "Images_2/rohingya_283.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11294,7 +11294,7 @@
       "definition": "Politely asking to be informed about something.",
       "part_of_speech": "phrase",
       "category": "Rules / Help",
-      "image_url": "Images_2/rohingya_284.png",
+      "image_url": "Images_2/rohingya_284.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11333,7 +11333,7 @@
       "definition": "Expressing that losing a passport is an unfortunate event.",
       "part_of_speech": "phrase",
       "category": "Rules / Regulations",
-      "image_url": "Images_2/rohingya_285.png",
+      "image_url": "Images_2/rohingya_285.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11372,7 +11372,7 @@
       "definition": "Asking someone to wait briefly.",
       "part_of_speech": "phrase",
       "category": "Rules / Help",
-      "image_url": "Images_2/rohingya_286.png",
+      "image_url": "Images_2/rohingya_286.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11411,7 +11411,7 @@
       "definition": "Asking how someone feels, with a polite reply.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_287.png",
+      "image_url": "Images_2/rohingya_287.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11450,7 +11450,7 @@
       "definition": "A friendly way to end a conversation.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_288.png",
+      "image_url": "Images_2/rohingya_288.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11489,7 +11489,7 @@
       "definition": "Saying goodbye until the next evening.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_289.png",
+      "image_url": "Images_2/rohingya_289.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11528,7 +11528,7 @@
       "definition": "A polite thank-you to someone who helped.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_290.png",
+      "image_url": "Images_2/rohingya_290.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11567,7 +11567,7 @@
       "definition": "Thanking someone before they help.",
       "part_of_speech": "phrase",
       "category": "Rules / Help",
-      "image_url": "Images_2/rohingya_291.png",
+      "image_url": "Images_2/rohingya_291.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11606,7 +11606,7 @@
       "definition": "An apology for being late or slow.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_292.png",
+      "image_url": "Images_2/rohingya_292.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11645,7 +11645,7 @@
       "definition": "Asking which language someone speaks.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_293.png",
+      "image_url": "Images_2/rohingya_293.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11684,7 +11684,7 @@
       "definition": "Saying you are starting to follow.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_294.png",
+      "image_url": "Images_2/rohingya_294.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11723,7 +11723,7 @@
       "definition": "Greeting on the phone and checking you reached the right office.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_295.png",
+      "image_url": "Images_2/rohingya_295.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11762,7 +11762,7 @@
       "definition": "Describing that someone appears ill.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_296.png",
+      "image_url": "Images_2/rohingya_296.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11801,7 +11801,7 @@
       "definition": "Describing a high temperature.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_297.png",
+      "image_url": "Images_2/rohingya_297.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11840,7 +11840,7 @@
       "definition": "Saying you did not catch your train.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_298.png",
+      "image_url": "Images_2/rohingya_298.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11879,7 +11879,7 @@
       "definition": "Asking the price of a journey.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_299.png",
+      "image_url": "Images_2/rohingya_299.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11918,7 +11918,7 @@
       "definition": "Saying something now costs more.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_300.png",
+      "image_url": "Images_2/rohingya_300.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11957,7 +11957,7 @@
       "definition": "Saying you cannot afford something.",
       "part_of_speech": "phrase",
       "category": "Groceries / Shopping",
-      "image_url": "Images_2/rohingya_301.png",
+      "image_url": "Images_2/rohingya_301.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -11996,7 +11996,7 @@
       "definition": "Talking about a hard job search.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_302.png",
+      "image_url": "Images_2/rohingya_302.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -12035,7 +12035,7 @@
       "definition": "Asking permission to phone again later.",
       "part_of_speech": "phrase",
       "category": "Rules / Help",
-      "image_url": "Images_2/rohingya_303.png",
+      "image_url": "Images_2/rohingya_303.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -12074,7 +12074,7 @@
       "definition": "Saying a family member works in a factory.",
       "part_of_speech": "phrase",
       "category": "Employment",
-      "image_url": "Images_2/rohingya_304.png",
+      "image_url": "Images_2/rohingya_304.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -12117,7 +12117,7 @@
       "definition": "Expressing urgent need for hospital care.",
       "part_of_speech": "phrase",
       "category": "Pharmacy / Medical",
-      "image_url": "Images_2/rohingya_305.png",
+      "image_url": "Images_2/rohingya_305.webp",
       "validation_status": "ai_draft_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -12160,7 +12160,7 @@
       "definition": "Asking whether a taxi is needed.",
       "part_of_speech": "phrase",
       "category": "Transportation",
-      "image_url": "Images_2/rohingya_306.png",
+      "image_url": "Images_2/rohingya_306.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -12203,7 +12203,7 @@
       "definition": "Commenting that a price is reasonable or good.",
       "part_of_speech": "phrase",
       "category": "Groceries",
-      "image_url": "Images_2/rohingya_307.png",
+      "image_url": "Images_2/rohingya_307.webp",
       "validation_status": "source_attested_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -12246,7 +12246,7 @@
       "definition": "Introducing yourself by name.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_308.png",
+      "image_url": "Images_2/rohingya_308.webp",
       "validation_status": "ai_draft_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -12289,7 +12289,7 @@
       "definition": "A polite phrase when meeting someone for the first time.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_309.png",
+      "image_url": "Images_2/rohingya_309.webp",
       "validation_status": "ai_draft_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
@@ -12332,7 +12332,7 @@
       "definition": "A common way to say goodbye.",
       "part_of_speech": "phrase",
       "category": "Greetings",
-      "image_url": "Images_2/rohingya_310.png",
+      "image_url": "Images_2/rohingya_310.webp",
       "validation_status": "ai_draft_pending_native_review",
       "native_review_status": "pending",
       "source_references": [
