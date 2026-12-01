@@ -29,6 +29,11 @@ Vocabulary uses IDs 001–200. Phrases use IDs 201–310. Keep the JSON beside `
 
 English audio files are in `Audio/`, named `rohingya_001_audio_en_tts_placeholder.mp3` through `rohingya_310_audio_en_tts_placeholder.mp3`. The ID matches the catalog entry and its image. `audio_manifest.json` records the text, voice, and source details. These are English machine-generated placeholders; Rohingya recordings are not included.
 
+[The S3 media manifest](media-manifest.json) lists the object key, size, content type, and
+SHA-256 checksum for each of the 310 images and 310 English MP3s. The keys follow
+`media/<entry_id>/<kind>/<filename>`. The keys and checksums were verified against
+the local catalog and files. Upload to the team's S3 bucket is pending.
+
 To reproduce missing audio, install the dependencies and model described in `ml/tts/README.md`, then from the repository root run:
 
 ```sh
